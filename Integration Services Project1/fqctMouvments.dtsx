@@ -1,0 +1,2621 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/15/2026 9:09:51 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-2VJPRV6"
+  DTS:CreatorName="DESKTOP-2VJPRV6\CHAHINEZ"
+  DTS:DTSID="{994221C2-5615-4E73-9C0E-8C5E361FCCB2}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.166"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="fqctMouvments"
+  DTS:PackageType="5"
+  DTS:VersionBuild="14"
+  DTS:VersionGUID="{3A4A9659-EF24-425B-A237-34EDF3F5171C}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{A42714FC-BFDF-4337-A24B-C0906B0F0CDC}"
+      DTS:ObjectName="DESKTOP-2VJPRV6\SQLBQNQUE.DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-2VJPRV6\SQLBQNQUE;Initial Catalog=DW;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{983BCE86-C5E9-4F62-9FA8-A4EA95AE98D7}"
+      DTS:ObjectName="DESKTOP-2VJPRV6\SQLBQNQUE.STG">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-2VJPRV6\SQLBQNQUE;Initial Catalog=STG;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{37E031EB-C15C-4622-B783-38E0D5ABA5EB}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::CheminDossierSource] + &quot;\\ARCHIVE\\MOUVEMENTS_&quot; &#xA;+ (DT_WSTR,4) YEAR(GETDATE()) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) MONTH(GETDATE()), 2) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DAY(GETDATE()), 2) &#xA;+ &quot;_&quot; &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DATEPART(&quot;hh&quot;, GETDATE()), 2) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DATEPART(&quot;mi&quot;, GETDATE()), 2) &#xA;+ &quot;.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CheminArchive">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\bqnque\NOUVELLES_SOURCES_CSV_21032025\ARCHIVE\MOUVEMENTS_20260823_1450.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5AA77317-C7C9-4F00-A7D0-DDFC0E8EEE64}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::CheminDossierSource] + &quot;\\MOUVEMENTS_FUSION.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CheminFichierSource">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\bqnque\NOUVELLES_SOURCES_CSV_21032025\MOUVEMENTS_FUSION.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{86BB2547-022E-4F85-A890-BB30023263CD}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="IdLog">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{365CCA64-8124-4016-A206-CAE4B72E6150}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MessageErreur">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{3F674AC0-2372-4E83-92DB-4814501916B6}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLignesCSV">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{93F09615-02A1-4F50-BC1E-935529290908}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLignesInserees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F6B89ED2-5973-494E-B6ED-0B59AFDAB38C}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="NomPackage">
+      <DTS:VariableValue
+        DTS:DataType="8">FACT_MOUVEMENTS</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Archive_REFERENTIEL_fct"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="Tâche de système de fichiers"
+      DTS:DTSID="{d5d6b383-af96-44bd-85f7-0fb63333ac5d}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Archive_REFERENTIEL_fct"
+      DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOverwriteDestFile="True"
+          TaskSourcePath="User::CheminFichierSource"
+          TaskIsSourceVariable="True"
+          TaskDestinationPath="User::CheminArchive"
+          TaskIsDestinationVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\FACT_MOUVEMENTS"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{D11F88B3-AAFA-43B0-BBBD-89124866813C}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="FACT_MOUVEMENTS"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\FACT_MOUVEMENTS\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\FACT_MOUVEMENTS\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FACT_MOUVEMENTS\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]"
+                      name="DATE_INSERTION"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FACT_MOUVEMENTS\Conversion de données"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\FACT_MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données].Columns[DATE_SIT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DATE_SIT"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DATE_SIT]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copie de DATE_SIT]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copie de DATE_SIT]"
+                      name="Copie de DATE_SIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DATE_SIT]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FACT_MOUVEMENTS\DATE"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="DATE"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT Date_PK, [Date] FROM [DW].[dbo].[D_DATE]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT Date_PK, [Date] FROM [DW].[dbo].[D_DATE]) [refTable]
+where [refTable].[Date] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="Date_PK" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="Date" dataType="DT_DBTIMESTAMP" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copie de DATE_SIT]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FACT_MOUVEMENTS\DATE.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\FACT_MOUVEMENTS\DATE.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\DATE.Inputs[Entrée de recherche].Columns[Copie de DATE_SIT]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="Copie de DATE_SIT"
+                      lineageId="Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[Copie de DATE_SIT]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">Date</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DATE.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie de recherche avec correspondance].Columns[Date_PK]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie de recherche avec correspondance].Columns[Date_PK]"
+                      name="Date_PK"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">Date_PK</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DATE.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DATE.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FACT_MOUVEMENTS\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[FACT_MOUVEMENTS]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[MONT_SIT]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="MONT_SIT"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[MONT_SIT]"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[MONT_SIT]" />
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ID_BANQUE]"
+                      cachedDataType="i4"
+                      cachedName="ID_BANQUE"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_BANQUE]"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie de recherche avec correspondance].Columns[ID_BANQUE]" />
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ID_ANNEXE]"
+                      cachedDataType="i4"
+                      cachedName="ID_ANNEXE"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_ANNEXE]"
+                      lineageId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[ID_ANNEXE]" />
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ID_RUBRIQUE]"
+                      cachedDataType="i4"
+                      cachedName="ID_RUBRIQUE"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_RUBRIQUE]"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie de recherche avec correspondance].Columns[ID_RUBRIQUE]" />
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[ID_COLONNE]"
+                      cachedDataType="i4"
+                      cachedName="ID_COLONNE"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_COLONNE]"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie de recherche avec correspondance].Columns[ID_COLONNE]" />
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DATE_INSERTION]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DATE_INSERTION"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_INSERTION]"
+                      lineageId="Package\FACT_MOUVEMENTS\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]" />
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Date_PK]"
+                      cachedDataType="i4"
+                      cachedName="Date_PK"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_TEMPS]"
+                      lineageId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie de recherche avec correspondance].Columns[Date_PK]" />
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CODE_BQ]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_BQ"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_BQ]"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]" />
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CODE_ANNEXE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_ANNEXE"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_ANNEXE]"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_ANNEXE]" />
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CODE_RUB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_RUB"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_RUB]"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_RUB]" />
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CODE_COL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_COL"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_COLONNE]"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_COL]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_FACT]"
+                      dataType="i8"
+                      name="ID_FACT" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_BANQUE]"
+                      dataType="i4"
+                      name="ID_BANQUE" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_ANNEXE]"
+                      dataType="i4"
+                      name="ID_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_RUBRIQUE]"
+                      dataType="i4"
+                      name="ID_RUBRIQUE" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_COLONNE]"
+                      dataType="i4"
+                      name="ID_COLONNE" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_TEMPS]"
+                      dataType="i4"
+                      name="ID_TEMPS" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[MONT_SIT]"
+                      dataType="numeric"
+                      name="MONT_SIT"
+                      precision="18"
+                      scale="2" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_INSERTION]"
+                      dataType="dbTimeStamp"
+                      name="DATE_INSERTION" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_BQ]"
+                      dataType="wstr"
+                      length="50"
+                      name="CODE_BQ" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_ANNEXE]"
+                      dataType="wstr"
+                      length="50"
+                      name="CODE_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_RUB]"
+                      dataType="wstr"
+                      length="50"
+                      name="CODE_RUB" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_COLONNE]"
+                      dataType="wstr"
+                      length="50"
+                      name="CODE_COLONNE" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FACT_MOUVEMENTS\DIM_BANQUE"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="DIM_BANQUE"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ID_BANQUE, CODE_BQ FROM [DW].[dbo].[DIM_BANQUE] WHERE EST_ACTIF = 1</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT ID_BANQUE, CODE_BQ FROM [DW].[dbo].[DIM_BANQUE] WHERE EST_ACTIF = 1) [refTable]
+where [refTable].[CODE_BQ] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ID_BANQUE" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CODE_BQ" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Inputs[Entrée de recherche].Columns[CODE_BQ]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_BQ"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">CODE_BQ</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie de recherche avec correspondance].Columns[ID_BANQUE]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie de recherche avec correspondance].Columns[ID_BANQUE]"
+                      name="ID_BANQUE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">ID_BANQUE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie de recherche avec correspondance].Columns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie de recherche avec correspondance].Columns[CODE_BQ]"
+                      name="CODE_BQ"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">CODE_BQ</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FACT_MOUVEMENTS\DIM_COLONNE"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="DIM_COLONNE"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ID_COLONNE, CODE_COL, CODE_ANNEXE FROM [DW].[dbo].[DIM_COLONNE] WHERE EST_ACTIF = 1</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT ID_COLONNE, CODE_COL, CODE_ANNEXE FROM [DW].[dbo].[DIM_COLONNE] WHERE EST_ACTIF = 1) [refTable]
+where [refTable].[CODE_ANNEXE] = ? and [refTable].[CODE_COL] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ID_COLONNE" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CODE_COL" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CODE_ANNEXE" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_ANNEXE]};#{Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_COL]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Inputs[Entrée de recherche].Columns[CODE_COL]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_COL"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_COL]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">CODE_COL</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Inputs[Entrée de recherche].Columns[CODE_ANNEXE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_ANNEXE"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_ANNEXE]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">CODE_ANNEXE</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie de recherche avec correspondance].Columns[ID_COLONNE]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie de recherche avec correspondance].Columns[ID_COLONNE]"
+                      name="ID_COLONNE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">ID_COLONNE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie de recherche avec correspondance].Columns[CODE_COL]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      length="10"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie de recherche avec correspondance].Columns[CODE_COL]"
+                      name="CODE_COL"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">CODE_COL</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="DIM_RUBRIQUE"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ID_RUBRIQUE, CODE_RUB, CODE_ANNEXE FROM [DW].[dbo].[DIM_RUBRIQUE] WHERE EST_ACTIF = 1</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT ID_RUBRIQUE, CODE_RUB, CODE_ANNEXE FROM [DW].[dbo].[DIM_RUBRIQUE] WHERE EST_ACTIF = 1) [refTable]
+where [refTable].[CODE_ANNEXE] = ? and [refTable].[CODE_RUB] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ID_RUBRIQUE" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CODE_RUB" dataType="DT_STR" length="20" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="CODE_ANNEXE" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_ANNEXE]};#{Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_RUB]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Inputs[Entrée de recherche].Columns[CODE_ANNEXE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_ANNEXE"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_ANNEXE]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">CODE_ANNEXE</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Inputs[Entrée de recherche].Columns[CODE_RUB]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_RUB"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_RUB]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">CODE_RUB</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie de recherche avec correspondance].Columns[ID_RUBRIQUE]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie de recherche avec correspondance].Columns[ID_RUBRIQUE]"
+                      name="ID_RUBRIQUE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">ID_RUBRIQUE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie de recherche avec correspondance].Columns[CODE_RUB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      length="20"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie de recherche avec correspondance].Columns[CODE_RUB]"
+                      name="CODE_RUB"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">CODE_RUB</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FACT_MOUVEMENTS\Nombre de lignes"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLignesInserees</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\FACT_MOUVEMENTS\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Nombre de lignes.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\Nombre de lignes.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FACT_MOUVEMENTS\Recherche"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ID_ANNEXE, CODE_ANNEXE FROM [DW].[dbo].[DIM_ANNEXE] WHERE EST_ACTIF = 1</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT ID_ANNEXE, CODE_ANNEXE FROM [DW].[dbo].[DIM_ANNEXE] WHERE EST_ACTIF = 1) [refTable]
+where [refTable].[CODE_ANNEXE] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ID_ANNEXE" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CODE_ANNEXE" dataType="DT_STR" length="10" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_ANNEXE]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FACT_MOUVEMENTS\Recherche.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\FACT_MOUVEMENTS\Recherche.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\FACT_MOUVEMENTS\Recherche.Inputs[Entrée de recherche].Columns[CODE_ANNEXE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_ANNEXE"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_ANNEXE]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">CODE_ANNEXE</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[ID_ANNEXE]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[ID_ANNEXE]"
+                      name="ID_ANNEXE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">ID_ANNEXE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[CODE_ANNEXE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      length="10"
+                      lineageId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[CODE_ANNEXE]"
+                      name="CODE_ANNEXE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">CODE_ANNEXE</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\FACT_MOUVEMENTS\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\FACT_MOUVEMENTS\Source OLE DB"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="Source OLE DB"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset"></property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CODE_BQ, CODE_ANNEXE, CODE_RUB, CODE_COL, DATE_SIT, MONT_SIT
+FROM [STG].[dbo].[MOUVEMENTS]</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\FACT_MOUVEMENTS\Source OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CODE_BQ]"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]"
+                      name="CODE_BQ"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_ANNEXE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CODE_ANNEXE]"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_ANNEXE]"
+                      name="CODE_ANNEXE"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_RUB]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CODE_RUB]"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_RUB]"
+                      name="CODE_RUB"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_COL]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CODE_COL]"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[CODE_COL]"
+                      name="CODE_COL"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DATE_SIT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DATE_SIT]"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[DATE_SIT]"
+                      name="DATE_SIT"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[MONT_SIT]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[MONT_SIT]"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].Columns[MONT_SIT]"
+                      name="MONT_SIT"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_BQ" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CODE_ANNEXE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CODE_RUB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_RUB" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[CODE_COL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_COL" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[DATE_SIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DATE_SIT" />
+                    <externalMetadataColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB].ExternalColumns[MONT_SIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="MONT_SIT" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CODE_BQ]"
+                      name="CODE_BQ" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CODE_ANNEXE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CODE_ANNEXE]"
+                      name="CODE_ANNEXE" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CODE_RUB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CODE_RUB]"
+                      name="CODE_RUB" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CODE_COL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[CODE_COL]"
+                      name="CODE_COL" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DATE_SIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[DATE_SIT]"
+                      name="DATE_SIT" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[MONT_SIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[MONT_SIT]"
+                      name="MONT_SIT" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\FACT_MOUVEMENTS.Paths[Nombre de lignes sortie 1]"
+              endId="Package\FACT_MOUVEMENTS\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\FACT_MOUVEMENTS\Nombre de lignes.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\FACT_MOUVEMENTS.Paths[Sortie de colonne dérivée]"
+              endId="Package\FACT_MOUVEMENTS\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de colonne dérivée"
+              startId="Package\FACT_MOUVEMENTS\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\FACT_MOUVEMENTS.Paths[Sortie de conversion de données]"
+              endId="Package\FACT_MOUVEMENTS\DATE.Inputs[Entrée de recherche]"
+              name="Sortie de conversion de données"
+              startId="Package\FACT_MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\FACT_MOUVEMENTS.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\FACT_MOUVEMENTS\Recherche.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\FACT_MOUVEMENTS.Paths[Sortie de recherche avec correspondance1]"
+              endId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\FACT_MOUVEMENTS\Recherche.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\FACT_MOUVEMENTS.Paths[Sortie de recherche avec correspondance2]"
+              endId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Inputs[Entrée de recherche]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\FACT_MOUVEMENTS.Paths[Sortie de recherche avec correspondance3]"
+              endId="Package\FACT_MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\FACT_MOUVEMENTS\DIM_COLONNE.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\FACT_MOUVEMENTS.Paths[Sortie de recherche avec correspondance4]"
+              endId="Package\FACT_MOUVEMENTS\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\FACT_MOUVEMENTS\DATE.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\FACT_MOUVEMENTS.Paths[Sortie de source OLE DB]"
+              endId="Package\FACT_MOUVEMENTS\DIM_BANQUE.Inputs[Entrée de recherche]"
+              name="Sortie de source OLE DB"
+              startId="Package\FACT_MOUVEMENTS\Source OLE DB.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Debut"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{26324abe-ca11-4f5a-8f94-1e93b282d9ce}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Debut"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{983BCE86-C5E9-4F62-9FA8-A4EA95AE98D7}"
+          SQLTask:SqlStatementSource="INSERT INTO ETL_LOG (NOM_PACKAGE, DATE_DEBUT_EXECUTION, ETAT)&#xA;OUTPUT INSERTED.ID_LOG&#xA;VALUES (?, GETDATE(), 'EN COURS')"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::IdLog" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::NomPackage"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Fin_Echec"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{5e190bf8-3edd-45b1-86b4-6741891d601e}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Fin_Echec"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{983BCE86-C5E9-4F62-9FA8-A4EA95AE98D7}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;UPDATE ETL_LOG&#xA;SET DATE_FIN = GETDATE(),&#xA;    ETAT = 'ECHEC',&#xA;    MESSAGE_ERREUR = ?&#xA;WHERE ID_LOG = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::IdLog"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::MessageErreur"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Fin_Succes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{c403e24e-f171-484b-b9fd-052b0b848cf0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Fin_Succes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{983BCE86-C5E9-4F62-9FA8-A4EA95AE98D7}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;UPDATE ETL_LOG&#xA;SET DATE_FIN = GETDATE(),&#xA;    NB_LIGNES_CSV = ?,&#xA;    NB_LIGNES_INSEREES = ?,&#xA;    ETAT = 'SUCCES'&#xA;WHERE ID_LOG = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::NbLignesCSV"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbLignesInserees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::IdLog"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate_FACT_MOUVEMENTS"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{3F09EDA7-2BBC-4855-BEE0-6D5229A43B69}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate_FACT_MOUVEMENTS"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{A42714FC-BFDF-4337-A24B-C0906B0F0CDC}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [DW].[dbo].[FACT_MOUVEMENTS];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{FCF93CFC-7504-4EEF-BB5A-A9314985FB90}"
+      DTS:From="Package\Log_Debut"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Truncate_FACT_MOUVEMENTS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{28674C73-0BD4-46EF-B928-E6CAC9D1BA11}"
+      DTS:From="Package\FACT_MOUVEMENTS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Archive_REFERENTIEL_fct" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{4AED7F44-2125-4A79-B44B-9AC93FC719B7}"
+      DTS:From="Package\FACT_MOUVEMENTS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\Log_Fin_Echec"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{93030E00-46A9-42D7-A442-0512FCE77E93}"
+      DTS:From="Package\Truncate_FACT_MOUVEMENTS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\FACT_MOUVEMENTS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{D63F0CD6-C31C-4B84-894B-F3B3C19E9B07}"
+      DTS:From="Package\Archive_REFERENTIEL_fct"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\Log_Fin_Succes" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{6E076499-0666-4623-87D1-5E3AE981DC80}"
+      DTS:EventID="16384"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{4C64C512-9D0C-45B3-A46D-39A5116936EF}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Tâche d'expression"
+          DTS:CreationName="Microsoft.ExpressionTask"
+          DTS:Description="Tâche d'expression"
+          DTS:DTSID="{8662ac93-bfcd-4339-83ca-4711b51bdb9b}"
+          DTS:ExecutableType="Microsoft.ExpressionTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Tâche d'expression"
+          DTS:TaskContact="Expression Task;Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExpressionTask
+              Expression="@[User::MessageErreur]= @[System::ErrorDescription]" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="177.6,41.6"
+          Id="Package\FACT_MOUVEMENTS"
+          TopLeft="225.771432293677,159.058825760152" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Log_Debut"
+          TopLeft="274.342861692273,3.82352946538828" />
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\Log_Fin_Echec"
+          TopLeft="382.914292112662,287.317648238542" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Log_Fin_Succes"
+          TopLeft="175.057145715733,309.600002917122" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="342.838098960344,200.658825760152">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="114.076193152319,86.65882247839"
+              Start="0,0"
+              End="114.076193152319,79.15882247839">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.1277726832045" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,31.1277726832045"
+                    Point2="0,35.1277726832045"
+                    Point3="4,35.1277726832045" />
+                  <mssgle:LineSegment
+                    End="110.076193152319,35.1277726832045" />
+                  <mssgle:CubicBezierSegment
+                    Point1="110.076193152319,35.1277726832045"
+                    Point2="114.076193152319,35.1277726832045"
+                    Point3="114.076193152319,39.1277726832045" />
+                  <mssgle:LineSegment
+                    End="114.076193152319,79.15882247839" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="43.6550692324093,40.1277726832045,26.7660546875,12.1318359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="224.8,41.6"
+          Id="Package\Truncate_FACT_MOUVEMENTS"
+          TopLeft="222.200003661428,84.8823541316194" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="336.871432676851,45.4235294653883">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,39.4588246662312"
+              Start="0,0"
+              End="0,31.9588246662312">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,31.9588246662312" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="334.600003661428,126.482354131619">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-20.0285713677512,32.5764716285327"
+              Start="0,0"
+              End="-20.0285713677512,25.0764716285327">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.2882358142663" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.2882358142663"
+                    Point2="0,16.2882358142663"
+                    Point3="-4,16.2882358142663" />
+                  <mssgle:LineSegment
+                    End="-16.0285713677512,16.2882358142663" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-16.0285713677512,16.2882358142663"
+                    Point2="-20.0285713677512,16.2882358142663"
+                    Point3="-20.0285713677512,20.2882358142663" />
+                  <mssgle:LineSegment
+                    End="-20.0285713677512,25.0764716285327" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="201.6,41.6"
+          Id="Package\Archive_REFERENTIEL_fct"
+          TopLeft="7.85714299094937,221.000003099442" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="225.771432293677,179.858825760152">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-117.114289302728,41.1411773392895"
+              Start="0,0"
+              End="-117.114289302728,33.6411773392895">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-113.114289302728,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-113.114289302728,0"
+                    Point2="-117.114289302728,0"
+                    Point3="-117.114289302728,4" />
+                  <mssgle:LineSegment
+                    End="-117.114289302728,33.6411773392895" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="108.657142990949,262.600003099442">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="142.800002724784,46.9999998176801"
+              Start="0,0"
+              End="142.800002724784,39.4999998176801">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19.49999990884" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,19.49999990884"
+                    Point2="0,23.49999990884"
+                    Point3="4,23.49999990884" />
+                  <mssgle:LineSegment
+                    End="138.800002724784,23.49999990884" />
+                  <mssgle:CubicBezierSegment
+                    Point1="138.800002724784,23.49999990884"
+                    Point2="142.800002724784,23.49999990884"
+                    Point3="142.800002724784,27.49999990884" />
+                  <mssgle:LineSegment
+                    End="142.800002724784,39.4999998176801" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="168,41.6"
+          Id="Package.EventHandlers[OnError]\Tâche d'expression"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\FACT_MOUVEMENTS">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="127.2,41.6"
+          Id="Package\FACT_MOUVEMENTS\Recherche"
+          TopLeft="302.142862288319,223.294120778675" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\FACT_MOUVEMENTS\Destination OLE DB"
+          TopLeft="395.00000672681,774.294122784196" />
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\FACT_MOUVEMENTS\Conversion de données"
+          TopLeft="362.142863310113,455.917649514782" />
+        <NodeLayout
+          Size="149.6,41.6"
+          Id="Package\FACT_MOUVEMENTS\Source OLE DB"
+          TopLeft="209.285717849829,63.4705891254452" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE"
+          TopLeft="340.714291516616,301.835297935644" />
+        <NodeLayout
+          Size="104,41.6"
+          Id="Package\FACT_MOUVEMENTS\DATE"
+          TopLeft="403.571435444209,513.270592954167" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\FACT_MOUVEMENTS\Nombre de lignes"
+          TopLeft="375.714292112662,667.129413973997" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\FACT_MOUVEMENTS\Colonne dérivée"
+          TopLeft="385.000006556511,602.141178980171" />
+        <NodeLayout
+          Size="144,41.6"
+          Id="Package\FACT_MOUVEMENTS\DIM_BANQUE"
+          TopLeft="278.571433315472,147.588237363987" />
+        <NodeLayout
+          Size="150.4,41.6"
+          Id="Package\FACT_MOUVEMENTS\DIM_COLONNE"
+          TopLeft="362.142863310113,370.294121325635" />
+        <EdgeLayout
+          Id="Package\FACT_MOUVEMENTS.Paths[Nombre de lignes sortie 1]"
+          TopLeft="456.114292112662,708.729413973997">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="24.0857146141478,65.5647088101991"
+              Start="0,0"
+              End="24.0857146141478,58.0647088101991">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,28.7823544050996" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,28.7823544050996"
+                    Point2="0,32.7823544050996"
+                    Point3="4,32.7823544050996" />
+                  <mssgle:LineSegment
+                    End="20.0857146141478,32.7823544050996" />
+                  <mssgle:CubicBezierSegment
+                    Point1="20.0857146141478,32.7823544050996"
+                    Point2="24.0857146141478,32.7823544050996"
+                    Point3="24.0857146141478,36.7823544050996" />
+                  <mssgle:LineSegment
+                    End="24.0857146141478,58.0647088101991" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FACT_MOUVEMENTS.Paths[Sortie de source OLE DB]"
+          TopLeft="284.085717849829,105.070589125445">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="66.485715465643,42.5176482385417"
+              Start="0,0"
+              End="66.485715465643,35.0176482385417">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.2588241192709" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.2588241192709"
+                    Point2="0,21.2588241192709"
+                    Point3="4,21.2588241192709" />
+                  <mssgle:LineSegment
+                    End="62.485715465643,21.2588241192709" />
+                  <mssgle:CubicBezierSegment
+                    Point1="62.485715465643,21.2588241192709"
+                    Point2="66.485715465643,21.2588241192709"
+                    Point3="66.485715465643,25.2588241192709" />
+                  <mssgle:LineSegment
+                    End="66.485715465643,35.0176482385417" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FACT_MOUVEMENTS.Paths[Sortie de recherche avec correspondance4]"
+          TopLeft="458.88572100036,554.870592954167">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,47.2705860260037"
+              Start="0,0"
+              End="0,39.7705860260037">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,39.7705860260037" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-91.67701171875,14.0806055130018,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FACT_MOUVEMENTS.Paths[Sortie de recherche avec correspondance3]"
+          TopLeft="437.342863310113,411.894121325635">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="18.8,44.0235281891476"
+              Start="0,0"
+              End="18.8,36.5235281891476">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.0117640945738" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.0117640945738"
+                    Point2="0,22.0117640945738"
+                    Point3="4,22.0117640945738" />
+                  <mssgle:LineSegment
+                    End="14.8,22.0117640945738" />
+                  <mssgle:CubicBezierSegment
+                    Point1="14.8,22.0117640945738"
+                    Point2="18.8,22.0117640945738"
+                    Point3="18.8,26.0117640945738" />
+                  <mssgle:LineSegment
+                    End="18.8,36.5235281891476" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-82.27701171875,27.0117640945738,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FACT_MOUVEMENTS.Paths[Sortie de recherche avec correspondance2]"
+          TopLeft="417.914291516616,343.435297935644">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="19.4285717934977,26.8588233899905"
+              Start="0,0"
+              End="19.4285717934977,19.3588233899905">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.42941169499525" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.42941169499525"
+                    Point2="0,13.4294116949953"
+                    Point3="4,13.4294116949953" />
+                  <mssgle:LineSegment
+                    End="15.4285717934977,13.4294116949953" />
+                  <mssgle:CubicBezierSegment
+                    Point1="15.4285717934977,13.4294116949953"
+                    Point2="19.4285717934977,13.4294116949953"
+                    Point3="19.4285717934977,17.4294116949953" />
+                  <mssgle:LineSegment
+                    End="19.4285717934977,19.3588233899905" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-81.9627258220012,18.4294116949953,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FACT_MOUVEMENTS.Paths[Sortie de recherche avec correspondance1]"
+          TopLeft="365.742862288319,264.894120778675">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="52.1714292282962,36.9411771569698"
+              Start="0,0"
+              End="52.1714292282962,29.4411771569698">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.4705885784849" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.4705885784849"
+                    Point2="0,18.4705885784849"
+                    Point3="4,18.4705885784849" />
+                  <mssgle:LineSegment
+                    End="48.1714292282962,18.4705885784849" />
+                  <mssgle:CubicBezierSegment
+                    Point1="48.1714292282962,18.4705885784849"
+                    Point2="52.1714292282962,18.4705885784849"
+                    Point3="52.1714292282962,22.4705885784849" />
+                  <mssgle:LineSegment
+                    End="52.1714292282962,29.4411771569698" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-65.5912971046019,23.4705885784849,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FACT_MOUVEMENTS.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="350.571433315472,189.188237363987">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="15.1714289728476,34.1058834146876"
+              Start="0,0"
+              End="15.1714289728476,26.6058834146876">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.0529417073438" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.0529417073438"
+                    Point2="0,17.0529417073438"
+                    Point3="4,17.0529417073438" />
+                  <mssgle:LineSegment
+                    End="11.1714289728476,17.0529417073438" />
+                  <mssgle:CubicBezierSegment
+                    Point1="11.1714289728476,17.0529417073438"
+                    Point2="15.1714289728476,17.0529417073438"
+                    Point3="15.1714289728476,21.0529417073438" />
+                  <mssgle:LineSegment
+                    End="15.1714289728476,26.6058834146876" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-84.0912972323262,22.0529417073438,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FACT_MOUVEMENTS.Paths[Sortie de conversion de données]"
+          TopLeft="456.142863310113,497.517649514782">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="51.428572134096,36.5529434393845"
+              Start="0,0"
+              End="43.928572134096,36.5529434393845">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5529434393845" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,32.5529434393845"
+                    Point2="0,36.5529434393845"
+                    Point3="4,36.5529434393845" />
+                  <mssgle:LineSegment
+                    End="43.928572134096,36.5529434393845" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\FACT_MOUVEMENTS.Paths[Sortie de colonne dérivée]"
+          TopLeft="459.157149334587,643.741178980171">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,23.3882349938256"
+              Start="0,0"
+              End="0,15.8882349938256">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.8882349938256" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\FACT_MOUVEMENTS\Recherche">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\FACT_MOUVEMENTS\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\FACT_MOUVEMENTS\Source OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\FACT_MOUVEMENTS\DIM_RUBRIQUE">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\FACT_MOUVEMENTS\DATE">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\FACT_MOUVEMENTS\DIM_BANQUE">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\FACT_MOUVEMENTS\DIM_COLONNE">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

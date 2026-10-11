@@ -1,0 +1,1807 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="6/29/2026 10:13:23 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-2VJPRV6"
+  DTS:CreatorName="DESKTOP-2VJPRV6\CHAHINEZ"
+  DTS:DTSID="{F067FDFA-06B8-47F8-9B2E-592D0CE2977B}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.166"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="REFERENTIEL_ANNEXES_STG"
+  DTS:PackageType="5"
+  DTS:VersionBuild="30"
+  DTS:VersionGUID="{16FD3CE4-4DA4-4AE9-AAD3-1E64057E2E22}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{8BFCD072-9EC7-4874-B1B3-17256A2919DF}"
+      DTS:ObjectName="DESKTOP-2VJPRV6\SQLBQNQUE.STG">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-2VJPRV6\SQLBQNQUE;Initial Catalog=STG;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions de fichiers plats]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{366137E3-4808-427B-9EDD-AB26F7012877}"
+      DTS:ObjectName="Gestionnaire de connexions de fichiers plats">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::CheminDossierSource]+ "\\REFERENTIEL_ANNEXES.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="D:\bqnque\NOUVELLES_SOURCES_CSV_21032025\REFERENTIEL_ANNEXES.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CODE_ANNEXE"
+              DTS:DTSID="{EF72AA8E-7768-4701-A027-A5BBD43BC0CD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ABRV_ANNEXE"
+              DTS:DTSID="{810AD00F-24E9-4686-81C3-0109EBE1B24F}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="LIB_ANNEXE"
+              DTS:DTSID="{9E10C063-B669-4934-8AFB-CE30D7EB921C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PERIODICITE"
+              DTS:DTSID="{876B2EF3-609B-4A06-B91A-A0CA3B0CC19B}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{C57CA2E1-1FA4-46AD-8D38-4355D80C7DF0}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::CheminDossierSource] + &quot;\\ARCHIVE\\REFERENTIEL_ANNEXES_&quot; &#xA;+ (DT_WSTR,4) YEAR(GETDATE()) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) MONTH(GETDATE()), 2) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DAY(GETDATE()), 2) &#xA;+ &quot;_&quot; &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DATEPART(&quot;hh&quot;, GETDATE()), 2) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DATEPART(&quot;mi&quot;, GETDATE()), 2) &#xA;+ &quot;.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CheminArchive">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\bqnque\NOUVELLES_SOURCES_CSV_21032025\ARCHIVE\REFERENTIEL_ANNEXES_20260809_2036.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{11716EC6-DE79-46A5-AB6A-94E747ED92D3}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::CheminDossierSource] + &quot;\\REFERENTIEL_ANNEXES.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CheminFichierSource">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\bqnque\NOUVELLES_SOURCES_CSV_21032025\REFERENTIEL_ANNEXES.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7664230C-FA40-4D37-BF73-A88F79CA3A40}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="IdLog">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{BCCAEB44-E566-4105-B75E-6E94D7CEBEBF}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MessageErreur">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5F154258-E069-4412-B541-CB11A5218B93}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLignesCSV">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{FA63692C-61A8-44F1-AD97-0BA8133BCD9F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLignesInserees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E784B584-5FA5-45B7-91C6-306C45DFA488}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="NomPackage">
+      <DTS:VariableValue
+        DTS:DataType="8">PKG_ANNEXES</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Archive_REFERENTIEL_QNNexes"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="Tâche de système de fichiers"
+      DTS:DTSID="{407975f9-fca8-48e8-83eb-a7a4be08314e}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Archive_REFERENTIEL_QNNexes"
+      DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOverwriteDestFile="True"
+          TaskSourcePath="User::CheminFichierSource"
+          TaskIsSourceVariable="True"
+          TaskDestinationPath="User::CheminArchive"
+          TaskIsDestinationVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Debut"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{71D9F706-7748-48E5-8EE7-81A0A9F4B3FE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Debut"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8BFCD072-9EC7-4874-B1B3-17256A2919DF}"
+          SQLTask:SqlStatementSource="INSERT INTO ETL_LOG (NOM_PACKAGE, DATE_DEBUT_EXECUTION, ETAT)&#xA;OUTPUT INSERTED.ID_LOG&#xA;VALUES (?, GETDATE(), 'EN COURS')"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::IdLog" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::NomPackage"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Fin_Echec"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{D9F34676-F960-4ABC-A28D-4B0AD20FF085}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Fin_Echec"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8BFCD072-9EC7-4874-B1B3-17256A2919DF}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;UPDATE ETL_LOG&#xA;SET DATE_FIN = GETDATE(),&#xA;    ETAT = 'ECHEC',&#xA;    MESSAGE_ERREUR = ?&#xA;WHERE ID_LOG = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::IdLog"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::MessageErreur"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Fin_Succes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{D855CCDA-9F8C-4756-B3FF-3B67706AB397}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Fin_Succes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8BFCD072-9EC7-4874-B1B3-17256A2919DF}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;UPDATE ETL_LOG&#xA;SET DATE_FIN = GETDATE(),&#xA;    NB_LIGNES_CSV = ?,&#xA;    NB_LIGNES_INSEREES = ?,&#xA;    ETAT = 'SUCCES'&#xA;WHERE ID_LOG = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::NbLignesCSV"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbLignesInserees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::IdLog"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\REFERENTIEL_ANNEXES STG"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{4A1F795D-6E75-4E04-A9AB-6AFF58700D23}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="REFERENTIEL_ANNEXES STG"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]"
+                      name="DATE_INSERTION"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Inputs[Entrée de conversion de données].Columns[CODE_ANNEXE]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_ANNEXE"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Inputs[Entrée de conversion de données].Columns[ABRV_ANNEXE]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ABRV_ANNEXE"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[ABRV_ANNEXE]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Inputs[Entrée de conversion de données].Columns[LIB_ANNEXE]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="LIB_ANNEXE"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[LIB_ANNEXE]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Inputs[Entrée de conversion de données].Columns[PERIODICITE]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PERIODICITE"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[PERIODICITE]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_ANNEXE convertis]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_ANNEXE convertis]"
+                      name="CODE_ANNEXE convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[ABRV_ANNEXE convertis]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[ABRV_ANNEXE convertis]"
+                      name="ABRV_ANNEXE convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[ABRV_ANNEXE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[LIB_ANNEXE convertis]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[LIB_ANNEXE convertis]"
+                      name="LIB_ANNEXE convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[LIB_ANNEXE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[PERIODICITE convertis]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[PERIODICITE convertis]"
+                      name="PERIODICITE convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[PERIODICITE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[CODE_ANNEXE]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_ANNEXE"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[ABRV_ANNEXE]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="ABRV_ANNEXE"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[ABRV_ANNEXE]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[LIB_ANNEXE]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="LIB_ANNEXE"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[LIB_ANNEXE]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[PERIODICITE]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PERIODICITE"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[PERIODICITE]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[CODE_ANNEXE convertis]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CODE_ANNEXE convertis"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_ANNEXE convertis]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[ABRV_ANNEXE convertis]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ABRV_ANNEXE convertis"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[ABRV_ANNEXE convertis]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[LIB_ANNEXE convertis]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="LIB_ANNEXE convertis"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[LIB_ANNEXE convertis]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[PERIODICITE convertis]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="PERIODICITE convertis"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[PERIODICITE convertis]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_ANNEXE]"
+                      name="Copie de CODE_ANNEXE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de ABRV_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de ABRV_ANNEXE]"
+                      name="Copie de ABRV_ANNEXE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[ABRV_ANNEXE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de LIB_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de LIB_ANNEXE]"
+                      name="Copie de LIB_ANNEXE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[LIB_ANNEXE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de PERIODICITE]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de PERIODICITE]"
+                      name="Copie de PERIODICITE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[PERIODICITE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_ANNEXE convertis]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_ANNEXE convertis]"
+                      name="Copie de CODE_ANNEXE convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_ANNEXE convertis]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de ABRV_ANNEXE convertis]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de ABRV_ANNEXE convertis]"
+                      name="Copie de ABRV_ANNEXE convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[ABRV_ANNEXE convertis]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de LIB_ANNEXE convertis]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de LIB_ANNEXE convertis]"
+                      name="Copie de LIB_ANNEXE convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[LIB_ANNEXE convertis]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de PERIODICITE convertis]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de PERIODICITE convertis]"
+                      name="Copie de PERIODICITE convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données].Columns[PERIODICITE convertis]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[REFERENTIEL_ANNEXES]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copie de PERIODICITE convertis]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copie de PERIODICITE convertis"
+                      externalMetadataColumnId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[PERIODICITE]"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de PERIODICITE convertis]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copie de LIB_ANNEXE convertis]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="Copie de LIB_ANNEXE convertis"
+                      externalMetadataColumnId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LIB_ANNEXE]"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de LIB_ANNEXE convertis]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copie de ABRV_ANNEXE convertis]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copie de ABRV_ANNEXE convertis"
+                      externalMetadataColumnId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ABRV_ANNEXE]"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de ABRV_ANNEXE convertis]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[Copie de CODE_ANNEXE convertis]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copie de CODE_ANNEXE convertis"
+                      externalMetadataColumnId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_ANNEXE]"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_ANNEXE convertis]" />
+                    <inputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DATE_INSERTION]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DATE_INSERTION"
+                      externalMetadataColumnId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_INSERTION]"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_ANNEXE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ABRV_ANNEXE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="ABRV_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LIB_ANNEXE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="100"
+                      name="LIB_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[PERIODICITE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="PERIODICITE" />
+                    <externalMetadataColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_INSERTION]"
+                      dataType="dbTimeStamp"
+                      name="DATE_INSERTION" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLignesInserees</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes 1"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes 1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLignesCSV</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1036"
+              name="REFERENTIEL_ANNEXES"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Gestionnaire de connexions de fichiers plats]"
+                  connectionManagerRefId="Package.ConnectionManagers[Gestionnaire de connexions de fichiers plats]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].ExternalColumns[CODE_ANNEXE]"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]"
+                      name="CODE_ANNEXE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[ABRV_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].ExternalColumns[ABRV_ANNEXE]"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[ABRV_ANNEXE]"
+                      name="ABRV_ANNEXE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[LIB_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].ExternalColumns[LIB_ANNEXE]"
+                      length="100"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[LIB_ANNEXE]"
+                      name="LIB_ANNEXE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[PERIODICITE]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].ExternalColumns[PERIODICITE]"
+                      length="50"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].Columns[PERIODICITE]"
+                      name="PERIODICITE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].ExternalColumns[CODE_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="CODE_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].ExternalColumns[ABRV_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="ABRV_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].ExternalColumns[LIB_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="LIB_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat].ExternalColumns[PERIODICITE]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="PERIODICITE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\REFERENTIEL_ANNEXES STG.Paths[Nombre de lignes sortie 1]"
+              endId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Inputs[Entrée de conversion de données]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\REFERENTIEL_ANNEXES STG.Paths[Nombre de lignes sortie 11]"
+              endId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\REFERENTIEL_ANNEXES STG.Paths[Sortie de colonne dérivée]"
+              endId="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\REFERENTIEL_ANNEXES STG.Paths[Sortie de conversion de données]"
+              endId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Inputs[Entrée de conversion de données]"
+              name="Sortie de conversion de données"
+              startId="Package\REFERENTIEL_ANNEXES STG\Conversion de données.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\REFERENTIEL_ANNEXES STG.Paths[Sortie de conversion de données1]"
+              endId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de conversion de données"
+              startId="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\REFERENTIEL_ANNEXES STG.Paths[Sortie de source de fichier plat]"
+              endId="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de source de fichier plat"
+              startId="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate_Annexes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{98843266-46D4-4CA8-8CCF-BA4626A4CD51}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate_Annexes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8BFCD072-9EC7-4874-B1B3-17256A2919DF}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [STG].[dbo].[REFERENTIEL_ANNEXES];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{B6FBF062-1288-4BB6-90C2-2EB537A2EF43}"
+      DTS:From="Package\Log_Debut"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Truncate_Annexes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{E0BF4CDC-FCFF-464E-A258-F5970D5EA72C}"
+      DTS:From="Package\REFERENTIEL_ANNEXES STG"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Log_Fin_Succes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{21AE1FE8-377C-4442-9374-8EC89EA5158E}"
+      DTS:From="Package\REFERENTIEL_ANNEXES STG"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\Log_Fin_Echec"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{9B94B1EE-157D-4F59-B460-FA1DA4E25F33}"
+      DTS:From="Package\Truncate_Annexes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\REFERENTIEL_ANNEXES STG" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{BE5BC1CF-5BD6-4280-8AFF-1717ABF48708}"
+      DTS:From="Package\Log_Fin_Succes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\Archive_REFERENTIEL_QNNexes" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{82AB2E12-F07F-48B4-B6A6-297DAA7B922C}"
+      DTS:EventID="16384"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{4879BAD6-1E11-4D41-ADD4-2CC3FCA5F77C}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Tâche d'expression"
+          DTS:CreationName="Microsoft.ExpressionTask"
+          DTS:Description="Tâche d'expression"
+          DTS:DTSID="{656b4567-8406-42db-a467-e82bbe908626}"
+          DTS:ExecutableType="Microsoft.ExpressionTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Tâche d'expression"
+          DTS:TaskContact="Expression Task;Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExpressionTask
+              Expression="@[User::MessageErreur]= @[System::ErrorDescription]" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Log_Debut"
+          TopLeft="204.545458028843,15.294117861553" />
+        <NodeLayout
+          Size="244.8,41.6"
+          Id="Package\Log_Fin_Echec"
+          TopLeft="406.753253680214,224.197864106857" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Log_Fin_Succes"
+          TopLeft="14.4155846610804,239.700538121067" />
+        <NodeLayout
+          Size="216.8,41.6"
+          Id="Package\REFERENTIEL_ANNEXES STG"
+          TopLeft="144.545457007049,144.390376356571" />
+        <NodeLayout
+          Size="165.6,41.6"
+          Id="Package\Truncate_Annexes"
+          TopLeft="404.285721170659,60.4117655531346" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="334.145458028843,36.094117861553">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="70.1402631418161,45.1176476915816"
+              Start="0,0"
+              End="62.6402631418161,45.1176476915816">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="31.0701315709081,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="31.0701315709081,0"
+                    Point2="35.0701315709081,0"
+                    Point3="35.0701315709081,4" />
+                  <mssgle:LineSegment
+                    End="35.0701315709081,41.1176476915816" />
+                  <mssgle:CubicBezierSegment
+                    Point1="35.0701315709081,41.1176476915816"
+                    Point2="35.0701315709081,45.1176476915816"
+                    Point3="39.0701315709081,45.1176476915816" />
+                  <mssgle:LineSegment
+                    End="62.6402631418161,45.1176476915816" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="252.945457007049,185.990376356571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-162.129872345969,53.710161764496"
+              Start="0,0"
+              End="-162.129872345969,46.210161764496">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.855080882248" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.855080882248"
+                    Point2="0,26.855080882248"
+                    Point3="-4,26.855080882248" />
+                  <mssgle:LineSegment
+                    End="-158.129872345969,26.855080882248" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-158.129872345969,26.855080882248"
+                    Point2="-162.129872345969,26.855080882248"
+                    Point3="-162.129872345969,30.855080882248" />
+                  <mssgle:LineSegment
+                    End="-162.129872345969,46.210161764496" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="287.745457007049,185.990376356571">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="241.407796673165,38.2074877502857"
+              Start="0,0"
+              End="241.407796673165,30.7074877502857">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,11.4509401012144" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,11.4509401012144"
+                    Point2="0,15.4509401012144"
+                    Point3="4,15.4509401012144" />
+                  <mssgle:LineSegment
+                    End="237.407796673165,15.4509401012144" />
+                  <mssgle:CubicBezierSegment
+                    Point1="237.407796673165,15.4509401012144"
+                    Point2="241.407796673165,15.4509401012144"
+                    Point3="241.407796673165,19.4509401012144" />
+                  <mssgle:LineSegment
+                    End="241.407796673165,30.7074877502857" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="107.320870992832,20.4509401012144,26.7660546875,12.1318359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="487.085721170659,102.011765553135">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-234.14026416361,42.3786108034369"
+              Start="0,0"
+              End="-234.14026416361,34.8786108034369">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,17.1893054017184" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,17.1893054017184"
+                    Point2="0,21.1893054017184"
+                    Point3="-4,21.1893054017184" />
+                  <mssgle:LineSegment
+                    End="-230.14026416361,21.1893054017184" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-230.14026416361,21.1893054017184"
+                    Point2="-234.14026416361,21.1893054017184"
+                    Point3="-234.14026416361,25.1893054017184" />
+                  <mssgle:LineSegment
+                    End="-234.14026416361,34.8786108034369" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="232.8,41.6"
+          Id="Package\Archive_REFERENTIEL_QNNexes"
+          TopLeft="14.4155846610804,341.300538121067" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="90.8155846610804,281.300538121067">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="40,60"
+              Start="0,0"
+              End="40,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="36,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="36,30"
+                    Point2="40,30"
+                    Point3="40,34" />
+                  <mssgle:LineSegment
+                    End="40,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="168,41.6"
+          Id="Package.EventHandlers[OnError]\Tâche d'expression"
+          TopLeft="283,55" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\REFERENTIEL_ANNEXES STG">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="196.8,41.6"
+          Id="Package\REFERENTIEL_ANNEXES STG\Conversion de données 1"
+          TopLeft="272.857147216797,200.352935791016" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes"
+          TopLeft="396.428588867188,280.329437255859" />
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\REFERENTIEL_ANNEXES STG\Conversion de données"
+          TopLeft="272.142852783203,123.882354736328" />
+        <NodeLayout
+          Size="194.4,41.6"
+          Id="Package\REFERENTIEL_ANNEXES STG\REFERENTIEL_ANNEXES"
+          TopLeft="180.000015258789,6.88235282897949" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB"
+          TopLeft="520.918334960938,351.536163330078" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\REFERENTIEL_ANNEXES STG\Colonne dérivée"
+          TopLeft="110,302.929412841797" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\REFERENTIEL_ANNEXES STG\Nombre de lignes 1"
+          TopLeft="387.142883300781,66.1647033691406" />
+        <EdgeLayout
+          Id="Package\REFERENTIEL_ANNEXES STG.Paths[Sortie de conversion de données1]"
+          TopLeft="371.257141113281,241.952938079834">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="105.571441650391,38.3764877319336"
+              Start="0,0"
+              End="105.571441650391,30.8764877319336">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.1882438659668" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.1882438659668"
+                    Point2="0,19.1882438659668"
+                    Point3="4,19.1882438659668" />
+                  <mssgle:LineSegment
+                    End="101.571441650391,19.1882438659668" />
+                  <mssgle:CubicBezierSegment
+                    Point1="101.571441650391,19.1882438659668"
+                    Point2="105.571441650391,19.1882438659668"
+                    Point3="105.571441650391,23.1882438659668" />
+                  <mssgle:LineSegment
+                    End="105.571441650391,30.8764877319336" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\REFERENTIEL_ANNEXES STG.Paths[Sortie de conversion de données]"
+          TopLeft="368.700004640648,165.48235467858">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,34.8705893077653"
+              Start="0,0"
+              End="0,27.3705893077653">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.3705893077653" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\REFERENTIEL_ANNEXES STG.Paths[Sortie de colonne dérivée]"
+          TopLeft="264.400001873289,329.329414520957">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="256.518374344837,43.0067247620095"
+              Start="0,0"
+              End="249.018374344837,43.0067247620095">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="104.307758056709,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="104.307758056709,0"
+                    Point2="108.307758056709,0"
+                    Point3="108.307758056709,4" />
+                  <mssgle:LineSegment
+                    End="108.307758056709,39.0067247620095" />
+                  <mssgle:CubicBezierSegment
+                    Point1="108.307758056709,39.0067247620095"
+                    Point2="108.307758056709,43.0067247620095"
+                    Point3="112.307758056709,43.0067247620095" />
+                  <mssgle:LineSegment
+                    End="249.018374344837,43.0067247620095" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\REFERENTIEL_ANNEXES STG.Paths[Nombre de lignes sortie 11]"
+          TopLeft="396.428581237793,301.129425048828">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-132.028587341309,16.9999758402507"
+              Start="0,0"
+              End="-124.528587341309,16.9999758402507">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-72.283183693569,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-72.283183693569,0"
+                    Point2="-76.283183693569,0"
+                    Point3="-76.283183693569,4" />
+                  <mssgle:LineSegment
+                    End="-76.283183693569,12.9999758402507" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-76.283183693569,12.9999758402507"
+                    Point2="-76.283183693569,16.9999758402507"
+                    Point3="-80.283183693569,16.9999758402507" />
+                  <mssgle:LineSegment
+                    End="-124.528587341309,16.9999758402507" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\REFERENTIEL_ANNEXES STG.Paths[Nombre de lignes sortie 1]"
+          TopLeft="387.142863735861,86.9647064400379">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-21.0000019584381,36.9176482385421"
+              Start="0,0"
+              End="-21.0000019584381,29.4176482385421">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-17.0000019584381,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-17.0000019584381,0"
+                    Point2="-21.0000019584381,0"
+                    Point3="-21.0000019584381,4" />
+                  <mssgle:LineSegment
+                    End="-21.0000019584381,29.4176482385421" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\REFERENTIEL_ANNEXES STG.Paths[Sortie de source de fichier plat]"
+          TopLeft="374.400003065382,27.6823530376988">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="97.942860670479,38.4823534023391"
+              Start="0,0"
+              End="97.942860670479,30.9823534023391">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="93.942860670479,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="93.942860670479,0"
+                    Point2="97.942860670479,0"
+                    Point3="97.942860670479,4" />
+                  <mssgle:LineSegment
+                    End="97.942860670479,30.9823534023391" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\REFERENTIEL_ANNEXES STG\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

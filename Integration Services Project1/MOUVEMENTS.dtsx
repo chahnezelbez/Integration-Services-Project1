@@ -1,0 +1,2180 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="6/24/2026 1:47:22 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-2VJPRV6"
+  DTS:CreatorName="DESKTOP-2VJPRV6\CHAHINEZ"
+  DTS:DTSID="{C42AEF9C-CD37-4A34-BC0A-8147D0093311}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.166"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="MOUVEMENTS"
+  DTS:PackageType="5"
+  DTS:VersionBuild="25"
+  DTS:VersionGUID="{C16234F7-F83F-418D-81BD-C65A0F196C29}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{D2F55891-E9EF-4B80-9499-F1DA925853C3}"
+      DTS:ObjectName="DESKTOP-2VJPRV6\SQLBQNQUE.STG">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-2VJPRV6\SQLBQNQUE;Initial Catalog=STG;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions de fichiers plats]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{A5224C7B-B495-4E9D-96AB-231B3CCF3A94}"
+      DTS:ObjectName="Gestionnaire de connexions de fichiers plats">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\CHAHINEZ\Downloads\MOUVEMENTS_2019.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DATE_SIT"
+              DTS:DTSID="{0076078F-B303-45ED-8C94-80B2E1951008}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CODE_BQ"
+              DTS:DTSID="{8EBB4E34-C983-4DCC-9F81-C974079CD080}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CODE_ANNEXE"
+              DTS:DTSID="{49A36219-861D-467F-9114-A859FE968AD6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CODE_RUB"
+              DTS:DTSID="{04FA2DB9-E635-4764-8BA6-CFC91574B6E4}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CODE_COL"
+              DTS:DTSID="{66B8AAFD-EC33-44B0-84F6-911FC5241A4B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MONT_SIT"
+              DTS:DTSID="{F1336416-4BF4-4169-87C6-45249637E440}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[Gestionnaire de connexions de fichiers plats 1]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{EAA1722B-3285-4AA8-A29E-571DEC463078}"
+      DTS:ObjectName="Gestionnaire de connexions de fichiers plats 1">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::CheminDossierSource]+ "\\MOUVEMENTS_FUSION.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1036"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="D:\bqnque\NOUVELLES_SOURCES_CSV_21032025\MOUVEMENTS_FUSION.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="DATE_SIT"
+              DTS:DTSID="{2C2BE732-75E7-4145-92B1-ED66615F4B9C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CODE_BQ"
+              DTS:DTSID="{92C98CF5-5BEF-429C-B051-EC8C0DD1663A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CODE_ANNEXE"
+              DTS:DTSID="{29770E8B-C6E1-4277-9337-6D812A8998B1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CODE_RUB"
+              DTS:DTSID="{A1FB9440-BD5C-49E8-B78A-18C561C2430A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="CODE_COL"
+              DTS:DTSID="{1FE8E653-9C3B-484A-AA2D-F98E891B8890}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x003B_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="MONT_SIT"
+              DTS:DTSID="{CA9A7534-6274-4335-95A8-A0315CD38721}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="FICHIER_SOURCE"
+              DTS:DTSID="{C1EED69D-8401-4CCC-BB04-4145D353378C}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{99DB0DCB-7448-4AB6-82D4-744E4F48D86E}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::CheminDossierSource] + &quot;\\ARCHIVE\\MOUVEMENTS_&quot; &#xA;+ (DT_WSTR,4) YEAR(GETDATE()) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) MONTH(GETDATE()), 2) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DAY(GETDATE()), 2) &#xA;+ &quot;_&quot; &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DATEPART(&quot;hh&quot;, GETDATE()), 2) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DATEPART(&quot;mi&quot;, GETDATE()), 2) &#xA;+ &quot;.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CheminArchive">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\bqnque\NOUVELLES_SOURCES_CSV_21032025\ARCHIVE\MOUVEMENTS_20260809_2035.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{90C20C14-9A4D-4DDD-A8B4-338002D27E65}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::CheminDossierSource] + &quot;\\MOUVEMENTS_FUSION.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CheminFichierSource">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\bqnque\NOUVELLES_SOURCES_CSV_21032025\MOUVEMENTS_FUSION.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{68BB018F-6B58-492C-BD29-DA2B73EC55D0}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="IdLog">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E542D4DF-A781-4BBE-B935-7D526DCFBACC}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MessageErreur">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{7A02F254-F9B6-438D-8640-8D4DE673BE2B}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLignesCSV">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{88220C0F-7542-4C89-97A5-F98B221A2A2E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLignesInserees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{5EEB9360-E00F-43AF-A225-4557D66E4072}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="NomPackage">
+      <DTS:VariableValue
+        DTS:DataType="8">PKG_Mouvments</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Archive_REFERENTIEL_Mouv"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="Tâche de système de fichiers"
+      DTS:DTSID="{c2fd0c2f-3141-46a0-91c2-ac94b870b951}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Archive_REFERENTIEL_Mouv"
+      DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOverwriteDestFile="True"
+          TaskSourcePath="User::CheminFichierSource"
+          TaskIsSourceVariable="True"
+          TaskDestinationPath="User::CheminArchive"
+          TaskIsDestinationVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Debut"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{a9110c80-6926-49cf-8aa0-efa2b47f58a2}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Debut"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D2F55891-E9EF-4B80-9499-F1DA925853C3}"
+          SQLTask:SqlStatementSource="INSERT INTO ETL_LOG (NOM_PACKAGE, DATE_DEBUT_EXECUTION, ETAT)&#xA;OUTPUT INSERTED.ID_LOG&#xA;VALUES (?, GETDATE(), 'EN COURS')"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::IdLog" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::NomPackage"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Fin_Echec"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{48b22754-7049-42b1-b5b4-a53098e85fc8}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Fin_Echec"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D2F55891-E9EF-4B80-9499-F1DA925853C3}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;UPDATE ETL_LOG&#xA;SET DATE_FIN = GETDATE(),&#xA;    ETAT = 'ECHEC',&#xA;    MESSAGE_ERREUR = ?&#xA;WHERE ID_LOG = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::IdLog"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::MessageErreur"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Fin_Succes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{637a1823-e6c1-4e82-89ed-551613439c4d}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Fin_Succes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D2F55891-E9EF-4B80-9499-F1DA925853C3}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;UPDATE ETL_LOG&#xA;SET DATE_FIN = GETDATE(),&#xA;    NB_LIGNES_CSV = ?,&#xA;    NB_LIGNES_INSEREES = ?,&#xA;    ETAT = 'SUCCES'&#xA;WHERE ID_LOG = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::NbLignesCSV"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbLignesInserees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::IdLog"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\sq MOUVEMENTS"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{0679AF94-A959-4E6C-83BF-623DF989F22A}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="sq MOUVEMENTS"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\sq MOUVEMENTS\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\sq MOUVEMENTS\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\sq MOUVEMENTS\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\sq MOUVEMENTS\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\sq MOUVEMENTS\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]"
+                      name="DATE_INSERTION"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\sq MOUVEMENTS\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\sq MOUVEMENTS\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\sq MOUVEMENTS\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\sq MOUVEMENTS\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\sq MOUVEMENTS\Conversion de données"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\sq MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données].Columns[DATE_SIT]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DATE_SIT"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DATE_SIT]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données].Columns[CODE_BQ]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_BQ"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_BQ]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données].Columns[CODE_ANNEXE]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_ANNEXE"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données].Columns[CODE_RUB]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_RUB"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_RUB]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données].Columns[CODE_COL]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_COL"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_COL]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données].Columns[MONT_SIT]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="MONT_SIT"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[MONT_SIT]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\sq MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[DATE_SIT convertis]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[DATE_SIT convertis]"
+                      name="DATE_SIT convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DATE_SIT]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_BQ convertis]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_BQ convertis]"
+                      name="CODE_BQ convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_BQ]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_ANNEXE convertis]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_ANNEXE convertis]"
+                      name="CODE_ANNEXE convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_RUB convertis]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_RUB convertis]"
+                      name="CODE_RUB convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_RUB]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_COL convertis]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_COL convertis]"
+                      name="CODE_COL convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_COL]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[MONT_SIT convertis]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[MONT_SIT convertis]"
+                      name="MONT_SIT convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[MONT_SIT]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\sq MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\sq MOUVEMENTS\Conversion de données 1"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Conversion de données;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Conversion de données"
+              name="Conversion de données 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données]"
+                  name="Entrée de conversion de données">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[DATE_SIT]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="DATE_SIT"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DATE_SIT]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[CODE_BQ]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_BQ"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_BQ]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[CODE_ANNEXE]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_ANNEXE"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[CODE_RUB]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_RUB"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_RUB]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[CODE_COL]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_COL"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_COL]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[MONT_SIT]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="MONT_SIT"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[MONT_SIT]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[DATE_SIT convertis]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="DATE_SIT convertis"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[DATE_SIT convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[CODE_BQ convertis]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CODE_BQ convertis"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_BQ convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[CODE_ANNEXE convertis]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CODE_ANNEXE convertis"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_ANNEXE convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[CODE_RUB convertis]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CODE_RUB convertis"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_RUB convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[CODE_COL convertis]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="CODE_COL convertis"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_COL convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données].Columns[MONT_SIT convertis]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="MONT_SIT convertis"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[MONT_SIT convertis]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données]"
+                  exclusionGroup="1"
+                  name="Sortie de conversion de données"
+                  synchronousInputId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de DATE_SIT]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de DATE_SIT]"
+                      name="Copie de DATE_SIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DATE_SIT]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_BQ]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_BQ]"
+                      name="Copie de CODE_BQ"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_BQ]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_ANNEXE]"
+                      name="Copie de CODE_ANNEXE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_RUB]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_RUB]"
+                      name="Copie de CODE_RUB"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_RUB]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_COL]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_COL]"
+                      name="Copie de CODE_COL"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_COL]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de MONT_SIT]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de MONT_SIT]"
+                      name="Copie de MONT_SIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[MONT_SIT]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de DATE_SIT convertis]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de DATE_SIT convertis]"
+                      name="Copie de DATE_SIT convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[DATE_SIT convertis]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_BQ convertis]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_BQ convertis]"
+                      name="Copie de CODE_BQ convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_BQ convertis]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_ANNEXE convertis]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_ANNEXE convertis]"
+                      name="Copie de CODE_ANNEXE convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_ANNEXE convertis]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_RUB convertis]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_RUB convertis]"
+                      name="Copie de CODE_RUB convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_RUB convertis]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_COL convertis]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_COL convertis]"
+                      name="Copie de CODE_COL convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[CODE_COL convertis]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de MONT_SIT convertis]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de MONT_SIT convertis]"
+                      name="Copie de MONT_SIT convertis"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Spécifie la colonne d'entrée utilisée comme source de données pour la conversion."
+                          name="SourceInputColumnLineageID">#{Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données].Columns[MONT_SIT convertis]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie d'erreur de conversion de données]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de conversion de données"
+                  synchronousInputId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie d'erreur de conversion de données].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\sq MOUVEMENTS\MOUVEMENTS"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="MOUVEMENTS"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[MOUVEMENTS]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">0</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\sq MOUVEMENTS\MOUVEMENTS.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].Columns[Copie de MONT_SIT convertis]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copie de MONT_SIT convertis"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[MONT_SIT]"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de MONT_SIT convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].Columns[Copie de CODE_COL convertis]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copie de CODE_COL convertis"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_COL]"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_COL convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].Columns[Copie de CODE_RUB convertis]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copie de CODE_RUB convertis"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_RUB]"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_RUB convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].Columns[Copie de CODE_ANNEXE convertis]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copie de CODE_ANNEXE convertis"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_ANNEXE]"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_ANNEXE convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].Columns[Copie de CODE_BQ convertis]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copie de CODE_BQ convertis"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_BQ]"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de CODE_BQ convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].Columns[Copie de DATE_SIT convertis]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Copie de DATE_SIT convertis"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_SIT]"
+                      lineageId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données].Columns[Copie de DATE_SIT convertis]" />
+                    <inputColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].Columns[DATE_INSERTION]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DATE_INSERTION"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_INSERTION]"
+                      lineageId="Package\sq MOUVEMENTS\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_SIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="DATE_SIT" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_BQ" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_ANNEXE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_RUB]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_RUB" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_COL]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_COL" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[MONT_SIT]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="MONT_SIT" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_INSERTION]"
+                      dataType="dbTimeStamp"
+                      name="DATE_INSERTION" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\sq MOUVEMENTS\MOUVEMENTS.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\sq MOUVEMENTS\MOUVEMENTS.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\MOUVEMENTS.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\sq MOUVEMENTS\MOUVEMENTS.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\sq MOUVEMENTS\Nombre de lignes"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLignesInserees</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\sq MOUVEMENTS\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\sq MOUVEMENTS\Nombre de lignes.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\sq MOUVEMENTS\Nombre de lignes.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\sq MOUVEMENTS\Nombre de lignes 1"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes 1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbLignesCSV</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\sq MOUVEMENTS\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\sq MOUVEMENTS\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\sq MOUVEMENTS\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\sq MOUVEMENTS\Source du fichier plat"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Source du fichier plat;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;1"
+              description="Source du fichier plat"
+              localeId="1036"
+              name="Source du fichier plat"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Spécifie si les colonnes dont la longueur est zéro sont traitées comme des valeurs NULL."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom d'une colonne de sortie contenant le nom du fichier. Si aucun nom n'est spécifié, aucune colonne de sortie contenant le nom du fichier ne sera générée."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\sq MOUVEMENTS\Source du fichier plat.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[Gestionnaire de connexions de fichiers plats 1]"
+                  connectionManagerRefId="Package.ConnectionManagers[Gestionnaire de connexions de fichiers plats 1]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat]"
+                  name="Sortie de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DATE_SIT]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DATE_SIT]"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[DATE_SIT]"
+                      name="DATE_SIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_BQ]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CODE_BQ]"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_BQ]"
+                      name="CODE_BQ"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CODE_ANNEXE]"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_ANNEXE]"
+                      name="CODE_ANNEXE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_RUB]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CODE_RUB]"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_RUB]"
+                      name="CODE_RUB"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_COL]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CODE_COL]"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[CODE_COL]"
+                      name="CODE_COL"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[MONT_SIT]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[MONT_SIT]"
+                      length="50"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].Columns[MONT_SIT]"
+                      name="MONT_SIT"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si la colonne utilise les routines d'analyse les plus rapides, avec des paramètres régionaux neutres."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indique si les données sont au format binaire."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[DATE_SIT]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="DATE_SIT" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CODE_BQ]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="CODE_BQ" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CODE_ANNEXE]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="CODE_ANNEXE" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CODE_RUB]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="CODE_RUB" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[CODE_COL]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="CODE_COL" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[MONT_SIT]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="MONT_SIT" />
+                    <externalMetadataColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat].ExternalColumns[FICHIER_SOURCE]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="FICHIER_SOURCE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source de fichier plat">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Colonne de sortie d'erreur de source de fichier plat"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[Colonne de sortie d'erreur de source de fichier plat]"
+                      name="Colonne de sortie d'erreur de source de fichier plat" />
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie d'erreur de source de fichier plat].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\sq MOUVEMENTS.Paths[Nombre de lignes sortie 1]"
+              endId="Package\sq MOUVEMENTS\Conversion de données.Inputs[Entrée de conversion de données]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\sq MOUVEMENTS\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\sq MOUVEMENTS.Paths[Nombre de lignes sortie 11]"
+              endId="Package\sq MOUVEMENTS\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\sq MOUVEMENTS\Nombre de lignes.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\sq MOUVEMENTS.Paths[Sortie de colonne dérivée]"
+              endId="Package\sq MOUVEMENTS\MOUVEMENTS.Inputs[Entrée de destination OLE DB]"
+              name="Sortie de colonne dérivée"
+              startId="Package\sq MOUVEMENTS\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\sq MOUVEMENTS.Paths[Sortie de conversion de données]"
+              endId="Package\sq MOUVEMENTS\Conversion de données 1.Inputs[Entrée de conversion de données]"
+              name="Sortie de conversion de données"
+              startId="Package\sq MOUVEMENTS\Conversion de données.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\sq MOUVEMENTS.Paths[Sortie de conversion de données1]"
+              endId="Package\sq MOUVEMENTS\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de conversion de données"
+              startId="Package\sq MOUVEMENTS\Conversion de données 1.Outputs[Sortie de conversion de données]" />
+            <path
+              refId="Package\sq MOUVEMENTS.Paths[Sortie de source de fichier plat]"
+              endId="Package\sq MOUVEMENTS\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de source de fichier plat"
+              startId="Package\sq MOUVEMENTS\Source du fichier plat.Outputs[Sortie de source de fichier plat]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate_MOUVEMENTS"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{e0c68130-69e9-4fe1-8aa9-e7eda67e9aa9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate_MOUVEMENTS"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{D2F55891-E9EF-4B80-9499-F1DA925853C3}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE [STG].[dbo].[MOUVEMENTS]" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{901AFFA8-53F4-472C-9858-49A04C469A25}"
+      DTS:From="Package\Truncate_MOUVEMENTS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\sq MOUVEMENTS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{96116522-DBA0-4712-B9F8-B3818E18FDA5}"
+      DTS:From="Package\Log_Debut"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Truncate_MOUVEMENTS" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{D2AD4F00-3744-4D1C-B594-9465FEE82461}"
+      DTS:From="Package\sq MOUVEMENTS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\Log_Fin_Succes" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{98A412A8-15BB-4227-9946-A4FF6EC4820F}"
+      DTS:From="Package\sq MOUVEMENTS"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\Log_Fin_Echec"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{F720F1FC-F9F7-46CF-BF01-FDBFC268780A}"
+      DTS:From="Package\Log_Fin_Succes"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\Archive_REFERENTIEL_Mouv" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{D1421F16-CC1A-4B0B-9B6B-DBBE3F65CE1C}"
+      DTS:EventID="5177411"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{D51A9B23-A978-4D78-9829-D4DB9A1FBF97}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Tâche d'expression"
+          DTS:CreationName="Microsoft.ExpressionTask"
+          DTS:Description="Tâche d'expression"
+          DTS:DTSID="{3c0a8c84-7339-47a3-84e0-22856a5f5fc7}"
+          DTS:ExecutableType="Microsoft.ExpressionTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Tâche d'expression"
+          DTS:TaskContact="Expression Task;Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExpressionTask
+              Expression="@[User::MessageErreur]= @[System::ErrorDescription]" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Log_Debut"
+          TopLeft="173.571411132813,3.05880165100098" />
+        <NodeLayout
+          Size="148,41.6"
+          Id="Package\Log_Fin_Echec"
+          TopLeft="286.428558349609,241.435256958008" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Log_Fin_Succes"
+          TopLeft="28.5714263916016,241.541152954102" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\sq MOUVEMENTS"
+          TopLeft="165,172.058837890625" />
+        <NodeLayout
+          Size="194.4,41.6"
+          Id="Package\Truncate_MOUVEMENTS"
+          TopLeft="122.142868041992,77.2352905273438" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="219.342864990234,118.835292816162">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="26.05712890625,53.2235488891602"
+              Start="0,0"
+              End="26.05712890625,45.7235488891602">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.6117744445801" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,22.6117744445801"
+                    Point2="0,26.6117744445801"
+                    Point3="4,26.6117744445801" />
+                  <mssgle:LineSegment
+                    End="22.05712890625,26.6117744445801" />
+                  <mssgle:CubicBezierSegment
+                    Point1="22.05712890625,26.6117744445801"
+                    Point2="26.05712890625,26.6117744445801"
+                    Point3="26.05712890625,30.6117744445801" />
+                  <mssgle:LineSegment
+                    End="26.05712890625,45.7235488891602" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="238.37141418457,44.6588001251221">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-19.0285491943359,32.5764942169189"
+              Start="0,0"
+              End="-19.0285491943359,25.0764942169189">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.2882471084595" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.2882471084595"
+                    Point2="0,16.2882471084595"
+                    Point3="-4,16.2882471084595" />
+                  <mssgle:LineSegment
+                    End="-15.0285491943359,16.2882471084595" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-15.0285491943359,16.2882471084595"
+                    Point2="-19.0285491943359,16.2882471084595"
+                    Point3="-19.0285491943359,20.2882471084595" />
+                  <mssgle:LineSegment
+                    End="-19.0285491943359,25.0764942169189" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="245.399993896484,213.658840179443">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-140.428565979004,27.8823165893555"
+              Start="0,0"
+              End="-140.428565979004,20.3823165893555">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,9.94115829467773" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,9.94115829467773"
+                    Point2="0,13.9411582946777"
+                    Point3="-4,13.9411582946777" />
+                  <mssgle:LineSegment
+                    End="-136.428565979004,13.9411582946777" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-136.428565979004,13.9411582946777"
+                    Point2="-140.428565979004,13.9411582946777"
+                    Point3="-140.428565979004,17.9411582946777" />
+                  <mssgle:LineSegment
+                    End="-140.428565979004,20.3823165893555" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="270.866661071777,213.658840179443">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="89.561897277832,27.7764205932617"
+              Start="0,0"
+              End="89.561897277832,20.2764205932617">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,7.27476382393305" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,7.27476382393305"
+                    Point2="0,11.274763823933"
+                    Point3="4,11.274763823933" />
+                  <mssgle:LineSegment
+                    End="85.561897277832,11.274763823933" />
+                  <mssgle:CubicBezierSegment
+                    Point1="85.561897277832,11.274763823933"
+                    Point2="89.561897277832,11.274763823933"
+                    Point3="89.561897277832,15.274763823933" />
+                  <mssgle:LineSegment
+                    End="89.561897277832,20.2764205932617" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="31.3979215621948,16.2747638239331,26.7660546875,12.1318359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="232.8,41.6"
+          Id="Package\Archive_REFERENTIEL_Mouv"
+          TopLeft="28.5714263916016,343.141152954102" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="104.971426391602,283.141152954102">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="40,60"
+              Start="0,0"
+              End="40,52.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,26" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,26"
+                    Point2="0,30"
+                    Point3="4,30" />
+                  <mssgle:LineSegment
+                    End="36,30" />
+                  <mssgle:CubicBezierSegment
+                    Point1="36,30"
+                    Point2="40,30"
+                    Point3="40,34" />
+                  <mssgle:LineSegment
+                    End="40,52.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="168,41.6"
+          Id="Package.EventHandlers[OnError]\Tâche d'expression"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\sq MOUVEMENTS">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="178.4,41.6"
+          Id="Package\sq MOUVEMENTS\Source du fichier plat"
+          TopLeft="183.571426391602,30.0470542907715" />
+        <NodeLayout
+          Size="188,41.6"
+          Id="Package\sq MOUVEMENTS\Conversion de données"
+          TopLeft="185.714294433594,138.435287475586" />
+        <NodeLayout
+          Size="147.2,41.6"
+          Id="Package\sq MOUVEMENTS\MOUVEMENTS"
+          TopLeft="367.428558349609,373.588256835938" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\sq MOUVEMENTS\Nombre de lignes"
+          TopLeft="57.1428451538086,293.952972412109" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\sq MOUVEMENTS\Nombre de lignes 1"
+          TopLeft="429.285766601563,82.89404296875" />
+        <NodeLayout
+          Size="196.8,41.6"
+          Id="Package\sq MOUVEMENTS\Conversion de données 1"
+          TopLeft="204.285736083984,220.152938842773" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\sq MOUVEMENTS\Colonne dérivée"
+          TopLeft="337.142883300781,292.729431152344" />
+        <EdgeLayout
+          Id="Package\sq MOUVEMENTS.Paths[Nombre de lignes sortie 11]"
+          TopLeft="217.942848205566,314.141189575195">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="119.200050354004,0"
+              Start="0,0"
+              End="111.700050354004,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="111.700050354004,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\sq MOUVEMENTS.Paths[Nombre de lignes sortie 1]"
+          TopLeft="429.285781860352,109.294045766195">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-55.5714874267578,49.9412447611491"
+              Start="0,0"
+              End="-48.0714874267578,49.9412447611491">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-19.463516957139,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-19.463516957139,0"
+                    Point2="-23.463516957139,0"
+                    Point3="-23.463516957139,4" />
+                  <mssgle:LineSegment
+                    End="-23.463516957139,45.9412447611491" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-23.463516957139,45.9412447611491"
+                    Point2="-23.463516957139,49.9412447611491"
+                    Point3="-27.463516957139,49.9412447611491" />
+                  <mssgle:LineSegment
+                    End="-48.0714874267578,49.9412447611491" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\sq MOUVEMENTS.Paths[Sortie de source de fichier plat]"
+          TopLeft="361.971420288086,50.847053527832">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="67.3143615722656,52.8469924926758"
+              Start="0,0"
+              End="59.8143615722656,52.8469924926758">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="29.6571807861328,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="29.6571807861328,0"
+                    Point2="33.6571807861328,0"
+                    Point3="33.6571807861328,4" />
+                  <mssgle:LineSegment
+                    End="33.6571807861328,48.8469924926758" />
+                  <mssgle:CubicBezierSegment
+                    Point1="33.6571807861328,48.8469924926758"
+                    Point2="33.6571807861328,52.8469924926758"
+                    Point3="37.6571807861328,52.8469924926758" />
+                  <mssgle:LineSegment
+                    End="59.8143615722656,52.8469924926758" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\sq MOUVEMENTS.Paths[Sortie de conversion de données1]"
+          TopLeft="302.685729980469,261.752941131592">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-165.142883300781,32.2000198364258"
+              Start="0,0"
+              End="-165.142883300781,24.7000198364258">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,12.1000099182129" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,12.1000099182129"
+                    Point2="0,16.1000099182129"
+                    Point3="-4,16.1000099182129" />
+                  <mssgle:LineSegment
+                    End="-161.142883300781,16.1000099182129" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-161.142883300781,16.1000099182129"
+                    Point2="-165.142883300781,16.1000099182129"
+                    Point3="-165.142883300781,20.1000099182129" />
+                  <mssgle:LineSegment
+                    End="-165.142883300781,24.7000198364258" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\sq MOUVEMENTS.Paths[Sortie de conversion de données]"
+          TopLeft="279.714288876981,180.035294836203">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="22.9714288876985,40.1176475092612"
+              Start="0,0"
+              End="22.9714288876985,32.6176475092612">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.0588237546306" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.0588237546306"
+                    Point2="0,20.0588237546306"
+                    Point3="4,20.0588237546306" />
+                  <mssgle:LineSegment
+                    End="18.9714288876985,20.0588237546306" />
+                  <mssgle:CubicBezierSegment
+                    Point1="18.9714288876985,20.0588237546306"
+                    Point2="22.9714288876985,20.0588237546306"
+                    Point3="22.9714288876985,24.0588237546306" />
+                  <mssgle:LineSegment
+                    End="22.9714288876985,32.6176475092612" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\sq MOUVEMENTS.Paths[Sortie de colonne dérivée]"
+          TopLeft="414.342862884366,334.329415432557">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="26.6857087388338,39.2588208375096"
+              Start="0,0"
+              End="26.6857087388338,31.7588208375096">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.6294104187548" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.6294104187548"
+                    Point2="0,19.6294104187548"
+                    Point3="4,19.6294104187548" />
+                  <mssgle:LineSegment
+                    End="22.6857087388338,19.6294104187548" />
+                  <mssgle:CubicBezierSegment
+                    Point1="22.6857087388338,19.6294104187548"
+                    Point2="26.6857087388338,19.6294104187548"
+                    Point3="26.6857087388338,23.6294104187548" />
+                  <mssgle:LineSegment
+                    End="26.6857087388338,31.7588208375096" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="0,0,0,0"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\sq MOUVEMENTS\MOUVEMENTS">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

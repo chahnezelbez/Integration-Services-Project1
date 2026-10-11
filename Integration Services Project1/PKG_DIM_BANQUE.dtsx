@@ -1,0 +1,2230 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="7/12/2026 5:06:16 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-2VJPRV6"
+  DTS:CreatorName="DESKTOP-2VJPRV6\CHAHINEZ"
+  DTS:DTSID="{973996A2-3EA1-46C7-B156-5801669DAF0C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="15.0.2000.166"
+  DTS:LocaleID="1036"
+  DTS:ObjectName="PKG_DIM_BANQUE"
+  DTS:PackageType="5"
+  DTS:VersionBuild="21"
+  DTS:VersionGUID="{49AA10A2-3AC3-430F-AC57-6CB85C9E851D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{C670596B-DC10-4529-A70A-E7878285ACF6}"
+      DTS:ObjectName="DESKTOP-2VJPRV6\SQLBQNQUE.DW">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-2VJPRV6\SQLBQNQUE;Initial Catalog=DW;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{1733A533-E2B5-4F16-A061-502966752A99}"
+      DTS:ObjectName="DESKTOP-2VJPRV6\SQLBQNQUE.STG">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=DESKTOP-2VJPRV6\SQLBQNQUE;Initial Catalog=STG;Provider=SQLNCLI11.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4D6D2830-E741-492D-A5BA-7CDD45348E6C}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::CheminDossierSource] + &quot;\\ARCHIVE\\REFERENTIEL_BANQUES_&quot; &#xA;+ (DT_WSTR,4) YEAR(GETDATE()) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) MONTH(GETDATE()), 2) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DAY(GETDATE()), 2) &#xA;+ &quot;_&quot; &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DATEPART(&quot;hh&quot;, GETDATE()), 2) &#xA;+ RIGHT(&quot;0&quot; + (DT_WSTR,2) DATEPART(&quot;mi&quot;, GETDATE()), 2) &#xA;+ &quot;.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CheminArchive">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\bqnque\NOUVELLES_SOURCES_CSV_21032025\ARCHIVE\REFERENTIEL_BANQUES_20260823_1428.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{548C2A67-06D2-43A5-ABCE-BFE17099EC0D}"
+      DTS:EvaluateAsExpression="True"
+      DTS:Expression="@[$Project::CheminDossierSource] + &quot;\\REFERENTIEL_BANQUES.csv&quot;"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="CheminFichierSource">
+      <DTS:VariableValue
+        DTS:DataType="8">D:\bqnque\NOUVELLES_SOURCES_CSV_21032025\REFERENTIEL_BANQUES.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{AC305863-F724-4BEF-8C38-8D90F7ACCC09}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="IdLog">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{86EC3FCD-9C40-4FA9-ACEC-5B999A104F50}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="MessageErreur">
+      <DTS:VariableValue
+        DTS:DataType="8"
+        xml:space="preserve"></DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{854666A5-11ED-4FB9-BB7D-7C30C41B4468}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbInserts">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{DD33D616-8C89-4D0F-9013-D89FA3B6CD31}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLignesCSV">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{D3077A39-937F-49E1-A59F-5BCCE77D7F83}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLignesInserees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{87CCFEE9-2C35-4C8E-8B2A-5E37B285B13E}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbNouvellesVersions">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{664CB0D5-2599-4E6D-9EA9-EF5A2A92E745}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="NomPackage">
+      <DTS:VariableValue
+        DTS:DataType="8">PKG_DIM_BANQUE</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Archive_REFERENTIEL_BQ"
+      DTS:CreationName="Microsoft.FileSystemTask"
+      DTS:Description="Tâche de système de fichiers"
+      DTS:DTSID="{e6e15fe5-9821-4ec7-a80d-5fe75ccc9ecd}"
+      DTS:ExecutableType="Microsoft.FileSystemTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Archive_REFERENTIEL_BQ"
+      DTS:TaskContact="File System Task;Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <FileSystemData
+          TaskOverwriteDestFile="True"
+          TaskSourcePath="User::CheminFichierSource"
+          TaskIsSourceVariable="True"
+          TaskDestinationPath="User::CheminArchive"
+          TaskIsDestinationVariable="True" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Dim_PKG"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Tâche de flux de données"
+      DTS:DTSID="{6BAD3D53-2920-41C6-B074-E52D7D4637FC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Dim_PKG"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Dim_PKG\Colonne dérivée"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Dim_PKG\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\Colonne dérivée.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\Dim_PKG\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dim_PKG\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]"
+                      name="DATE_INSERTION"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_PKG\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\Dim_PKG\Colonne dérivée.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Colonne dérivée.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_PKG\Colonne dérivée 1"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Colonne dérivée;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Crée de nouvelles valeurs de colonne en appliquant des expressions aux colonnes d'entrée de transformation. Créez de nouvelles colonnes ou remplacez celles qui existent déjà. Par exemple, concaténez les valeurs de la colonne 'prénom' et de la colonne 'nom' pour créer une colonne 'nom complet'."
+              name="Colonne dérivée 1"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Dim_PKG\Colonne dérivée 1.Inputs[Entrée de colonne dérivée]"
+                  description="Entrée de la transformation de colonnes dérivées"
+                  name="Entrée de colonne dérivée">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée]"
+                  description="Sortie par défaut de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  name="Sortie de colonne dérivée"
+                  synchronousInputId="Package\Dim_PKG\Colonne dérivée 1.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]"
+                      name="DATE_INSERTION"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[DATE_DEBUT_VALIDITE]"
+                      dataType="dbTimeStamp"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[DATE_DEBUT_VALIDITE]"
+                      name="DATE_DEBUT_VALIDITE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">[GETDATE]()</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">GETDATE()</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[EST_ACTIF]"
+                      dataType="bool"
+                      errorOrTruncationOperation="Calcul"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[EST_ACTIF]"
+                      name="EST_ACTIF"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression de colonne dérivée"
+                          name="Expression">(DT_BOOL)1</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Expression claire de colonne dérivée"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_BOOL)1</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie d'erreur de colonne dérivée]"
+                  description="Sortie d'erreur de la transformation de colonnes dérivées"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de colonne dérivée"
+                  synchronousInputId="Package\Dim_PKG\Colonne dérivée 1.Inputs[Entrée de colonne dérivée]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie d'erreur de colonne dérivée].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_PKG\Commande OLE DB"
+              componentClassID="Microsoft.OLEDBCommand"
+              contactInfo="Commande OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;2"
+              description="Exécute une instruction SQL pour chaque ligne d'un flux de données. Par exemple, appelez une procédure stockée 'nouvelle configuration d'employé' pour chaque ligne de la table 'nouveaux employés'. Remarque : l'exécution d'une instruction SQL pour chaque ligne d'un flux de données volumineux peut prendre beaucoup de temps."
+              name="Commande OLE DB"
+              usesDispositions="true"
+              version="2">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [DW].[dbo].[DIM_BANQUE]
+SET EST_ACTIF = 0,
+    DATE_FIN_VALIDITE = GETDATE()
+WHERE ID_BANQUE = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_PKG\Commande OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim_PKG\Commande OLE DB.Inputs[Entrée de commande OLE DB]"
+                  errorOrTruncationOperation="Exécution de commande"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de commande OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_PKG\Commande OLE DB.Inputs[Entrée de commande OLE DB].Columns[ID_BANQUE]"
+                      cachedDataType="i4"
+                      cachedName="ID_BANQUE"
+                      externalMetadataColumnId="Package\Dim_PKG\Commande OLE DB.Inputs[Entrée de commande OLE DB].ExternalColumns[Param_0]"
+                      lineageId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[ID_BANQUE]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\Commande OLE DB.Inputs[Entrée de commande OLE DB].ExternalColumns[Param_0]"
+                      dataType="i4"
+                      name="Param_0">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Informations de paramètre.  Correspond aux valeurs DBPARAMFLAGSENUM OLE DB."
+                          name="DBParamInfoFlags">65</property>
+                      </properties>
+                    </externalMetadataColumn>
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\Commande OLE DB.Outputs[Sortie de commande OLE DB]"
+                  exclusionGroup="1"
+                  name="Sortie de commande OLE DB"
+                  synchronousInputId="Package\Dim_PKG\Commande OLE DB.Inputs[Entrée de commande OLE DB]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_PKG\Commande OLE DB.Outputs[Sortie d'erreur de commande OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de commande OLE DB"
+                  synchronousInputId="Package\Dim_PKG\Commande OLE DB.Inputs[Entrée de commande OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Commande OLE DB.Outputs[Sortie d'erreur de commande OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Commande OLE DB.Outputs[Sortie d'erreur de commande OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\Commande OLE DB.Outputs[Sortie d'erreur de commande OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Commande OLE DB.Outputs[Sortie d'erreur de commande OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_PKG\Destination OLE DB"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="Destination OLE DB"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[DIM_BANQUE]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_PKG\Destination OLE DB.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DATE_INSERTION]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DATE_INSERTION"
+                      externalMetadataColumnId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_INSERTION]"
+                      lineageId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]" />
+                    <inputColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[DATE_DEBUT_VALIDITE]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DATE_DEBUT_VALIDITE"
+                      externalMetadataColumnId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_DEBUT_VALIDITE]"
+                      lineageId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[DATE_DEBUT_VALIDITE]" />
+                    <inputColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[EST_ACTIF]"
+                      cachedDataType="bool"
+                      cachedName="EST_ACTIF"
+                      externalMetadataColumnId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[EST_ACTIF]"
+                      lineageId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée].Columns[EST_ACTIF]" />
+                    <inputColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[CODE_BQ]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_BQ"
+                      externalMetadataColumnId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_BQ]"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]" />
+                    <inputColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].Columns[LIBELLE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="LIBELLE"
+                      externalMetadataColumnId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LIBELLE]"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[LIBELLE]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_BANQUE]"
+                      dataType="i4"
+                      name="ID_BANQUE" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_BQ" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[LIBELLE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LIBELLE" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_INSERTION]"
+                      dataType="dbTimeStamp"
+                      name="DATE_INSERTION" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_MAJ]"
+                      dataType="dbTimeStamp"
+                      name="DATE_MAJ" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_DEBUT_VALIDITE]"
+                      dataType="dbTimeStamp"
+                      name="DATE_DEBUT_VALIDITE" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_FIN_VALIDITE]"
+                      dataType="dbTimeStamp"
+                      name="DATE_FIN_VALIDITE" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB].ExternalColumns[EST_ACTIF]"
+                      dataType="bool"
+                      name="EST_ACTIF" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Destination OLE DB.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_PKG\DIM_BANQUE"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="Destination OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;4"
+              description="Destination OLE DB"
+              name="DIM_BANQUE"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[DIM_BANQUE]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les valeurs fournies pour les colonnes d'identité seront copiées à la destination. Si la valeur est définie à False, les valeurs des colonnes d'identité seront générées automatiquement à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indique si les colonnes contenant la valeur NULL auront cette valeur NULL copiée à la destination. Si la valeur est définie à False, les colonnes contenant la valeur NULL auront leurs valeurs par défaut insérées à la destination. Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie les options à utiliser avec le chargement rapide.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie quand les validations sont émises pendant l'insertion des données.  Une valeur égale à 0 spécifie qu'une validation sera émise à la fin de l'insertion des données.  Ne s'applique que si le chargement rapide est activé."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_PKG\DIM_BANQUE.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB]"
+                  errorOrTruncationOperation="Insérer"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="Entrée de destination OLE DB">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].Columns[CODE_BQ]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_BQ"
+                      externalMetadataColumnId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_BQ]"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]" />
+                    <inputColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].Columns[LIBELLE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="LIBELLE"
+                      externalMetadataColumnId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[LIBELLE]"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[LIBELLE]" />
+                    <inputColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].Columns[DATE_INSERTION]"
+                      cachedDataType="dbTimeStamp"
+                      cachedName="DATE_INSERTION"
+                      externalMetadataColumnId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_INSERTION]"
+                      lineageId="Package\Dim_PKG\Colonne dérivée.Outputs[Sortie de colonne dérivée].Columns[DATE_INSERTION]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[ID_BANQUE]"
+                      dataType="i4"
+                      name="ID_BANQUE" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_BQ" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[LIBELLE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LIBELLE" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_INSERTION]"
+                      dataType="dbTimeStamp"
+                      name="DATE_INSERTION" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_MAJ]"
+                      dataType="dbTimeStamp"
+                      name="DATE_MAJ" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_DEBUT_VALIDITE]"
+                      dataType="dbTimeStamp"
+                      name="DATE_DEBUT_VALIDITE" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[DATE_FIN_VALIDITE]"
+                      dataType="dbTimeStamp"
+                      name="DATE_FIN_VALIDITE" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB].ExternalColumns[EST_ACTIF]"
+                      dataType="bool"
+                      name="EST_ACTIF" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\DIM_BANQUE.Outputs[Sortie d'erreur de destination OLE DB]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de destination OLE DB"
+                  synchronousInputId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\DIM_BANQUE.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\DIM_BANQUE.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\DIM_BANQUE.Outputs[Sortie d'erreur de destination OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_PKG\Fractionnement conditionnel"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Fractionnement conditionnel;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Achemine des lignes de données vers différentes sorties, selon le contexte des données. Utilisez des conditions (expressions SSIS) pour spécifier les lignes qui seront acheminées. Par exemple, séparez les enregistrements qui doivent être nettoyés de ceux qui sont prêts à être chargés ou acheminez uniquement un sous-ensemble d'enregistrements."
+              name="Fractionnement conditionnel"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Dim_PKG\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  description="Entrée vers la transformation de fractionnement conditionnel"
+                  name="Entrée de fractionnement conditionnel">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_PKG\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel].Columns[LIBELLE]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="LIBELLE"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[LIBELLE]" />
+                    <inputColumn
+                      refId="Package\Dim_PKG\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel].Columns[LIBELLE1]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="LIBELLE"
+                      lineageId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[LIBELLE]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\Fractionnement conditionnel.Outputs[LibelleChange]"
+                  description="Sortie 1 de la transformation de fractionnement conditionnel"
+                  errorOrTruncationOperation="Calcul"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="LibelleChange"
+                  synchronousInputId="Package\Dim_PKG\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie l'expression. Cette version d'expression utilise les identificateurs de traçabilité à la place des noms de colonnes."
+                      name="Expression">#{Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[LIBELLE]} != #{Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[LIBELLE]}</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Spécifie la version claire de l'expression. Cette version d'expression utilise les noms de colonnes."
+                      expressionType="Notify"
+                      name="FriendlyExpression">REFERENTIEL_BANQUES_STG.LIBELLE != Recherche.LIBELLE</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Spécifie la position de la condition dans la liste des conditions que la transformation évalue. L'ordre d'évaluation se fait par ordre croissant de valeur."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_PKG\Fractionnement conditionnel.Outputs[AucunChangement]"
+                  description="Sortie par défaut de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  name="AucunChangement"
+                  synchronousInputId="Package\Dim_PKG\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_PKG\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel]"
+                  description="Sortie d'erreur de la transformation de fractionnement conditionnel"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de fractionnement conditionnel"
+                  synchronousInputId="Package\Dim_PKG\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Fractionnement conditionnel.Outputs[Sortie d'erreur de fractionnement conditionnel].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_PKG\Multidiffusion"
+              componentClassID="Microsoft.Multicast"
+              contactInfo="Multidiffusion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Distribue chaque ligne d'entrée à chaque ligne dans au moins une sortie. Par exemple, connectez votre flux de données pour effectuer une copie des données afin que certaines valeurs puissent être masquées avant de les partager avec des partenaires externes."
+              name="Multidiffusion">
+              <inputs>
+                <input
+                  refId="Package\Dim_PKG\Multidiffusion.Inputs[Multidiffusion entrée 1]"
+                  name="Multidiffusion entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\Multidiffusion.Outputs[Multidiffusion sortie 1]"
+                  deleteOutputOnPathDetached="true"
+                  name="Multidiffusion sortie 1"
+                  synchronousInputId="Package\Dim_PKG\Multidiffusion.Inputs[Multidiffusion entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_PKG\Multidiffusion.Outputs[Sortie de multidiffusion 1]"
+                  deleteOutputOnPathDetached="true"
+                  name="Sortie de multidiffusion 1"
+                  synchronousInputId="Package\Dim_PKG\Multidiffusion.Inputs[Multidiffusion entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_PKG\Multidiffusion.Outputs[Sortie de multidiffusion 2]"
+                  dangling="true"
+                  deleteOutputOnPathDetached="true"
+                  name="Sortie de multidiffusion 2"
+                  synchronousInputId="Package\Dim_PKG\Multidiffusion.Inputs[Multidiffusion entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_PKG\Nombre de lignes"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbNouvellesVersions</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Dim_PKG\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\Nombre de lignes.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\Dim_PKG\Nombre de lignes.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_PKG\Nombre de lignes 1"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Nombre de lignes;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;0"
+              description="Compte les lignes à mesure qu'elles franchissent un flux de données. Par exemple, utilisez le nombre de lignes traitées pour déterminer s'il faut ou non effectuer les opérations de nettoyage, ou mettez à jour le texte dans un message électronique pour communiquer l'état du traitement."
+              name="Nombre de lignes 1">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nombre de lignes."
+                  name="VariableName">User::NbInserts</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\Dim_PKG\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+                  hasSideEffects="true"
+                  name="Nombre de lignes entrée 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]"
+                  name="Nombre de lignes sortie 1"
+                  synchronousInputId="Package\Dim_PKG\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_PKG\Recherche"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Recherche;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;6"
+              description="Joint des colonnes supplémentaires au flux de données en recherchant des valeurs dans une table. Par exemple, joignez la colonne 'id employé' à la table des employés afin d'obtenir la 'date d'embauche' et le 'nom de l'employé'. Nous recommandons cette transformation lorsque la table de recherche peut être stockée en mémoire."
+              name="Recherche"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Spécifie l'instruction SQL qui génère la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT ID_BANQUE, CODE_BQ, LIBELLE
+FROM [DW].[dbo].[DIM_BANQUE]
+WHERE EST_ACTIF = 1</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie une instruction SQL qui utilise des paramètres pour générer la table de correspondance."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">select * from (SELECT ID_BANQUE, CODE_BQ, LIBELLE
+FROM [DW].[dbo].[DIM_BANQUE]
+WHERE EST_ACTIF = 1) [refTable]
+where [refTable].[CODE_BQ] = ?</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de connexion utilisé pour accéder au dataset de référence."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le type de cache de la table de correspondance."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie comment la transformation de recherche gère les lignes sans entrées correspondantes dans le jeu de données de référence."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le pourcentage du cache alloué aux lignes sans entrées correspondantes dans le dataset de référence."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 32 bits."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Utilisation maximale de la mémoire pour le cache de référence sur une plateforme 64 bits."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indique si les métadonnées sont à référencer en format XML."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="ID_BANQUE" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;referenceColumn name="CODE_BQ" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;referenceColumn name="LIBELLE" dataType="DT_STR" length="50" precision="0" scale="0" codePage="1252"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Spécifie la liste d'identificateurs de traçabilité se mappant aux paramètres utilisés dans la propriété SQLCommand par l'instruction SQL. Les entrées dans la liste sont séparées par des points-virgules."
+                  name="ParameterMap">#{Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]};</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Détermine si les clés dupliquées dans les données de référence doivent être traitées en tant qu'erreurs lorsque le mode Cache complet est utilisé."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_PKG\Recherche.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.DW]"
+                  description="Gestionnaire de connexions utilisé pour accéder aux données de correspondance."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Dim_PKG\Recherche.Inputs[Entrée de recherche]"
+                  name="Entrée de recherche">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Dim_PKG\Recherche.Inputs[Entrée de recherche].Columns[CODE_BQ]"
+                      cachedCodepage="1252"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="CODE_BQ"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence sur laquelle une colonne se lie."
+                          name="JoinToReferenceColumn">CODE_BQ</property>
+                        <property
+                          dataType="System.Null"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance]"
+                  errorOrTruncationOperation="Recherche"
+                  exclusionGroup="1"
+                  name="Sortie de recherche avec correspondance"
+                  synchronousInputId="Package\Dim_PKG\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      length="50"
+                      lineageId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[CODE_BQ]"
+                      name="CODE_BQ"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">CODE_BQ</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[LIBELLE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      length="50"
+                      lineageId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[LIBELLE]"
+                      name="LIBELLE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">LIBELLE</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[ID_BANQUE]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Copie de colonnes"
+                      lineageId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance].Columns[ID_BANQUE]"
+                      name="ID_BANQUE"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Spécifie la colonne de la table de référence à partir de laquelle une colonne est copiée."
+                          name="CopyFromReferenceColumn">ID_BANQUE</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche sans correspondance]"
+                  description="Sortie de recherche gérant les lignes sans entrées correspondantes dans le dataset de référence. Utilisez cette sortie lorsque la propriété NoMatchBehavior a la valeur « Envoyez les lignes sans entrées correspondantes dans la sortie sans correspondance »."
+                  exclusionGroup="1"
+                  name="Sortie de recherche sans correspondance"
+                  synchronousInputId="Package\Dim_PKG\Recherche.Inputs[Entrée de recherche]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Dim_PKG\Recherche.Outputs[Sortie d'erreur de recherche]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de recherche"
+                  synchronousInputId="Package\Dim_PKG\Recherche.Inputs[Entrée de recherche]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\Recherche.Outputs[Sortie d'erreur de recherche].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG"
+              componentClassID="Microsoft.OLEDBSource"
+              contactInfo="Source OLE DB;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; Tous droits réservés; http://www.microsoft.com/sql/support;7"
+              description="Source OLE DB"
+              name="REFERENTIEL_BANQUES_STG"
+              usesDispositions="true"
+              version="7">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="Nombre de secondes avant l'expiration d'une commande.  Une valeur égale à 0 indique un délai d'expiration infini."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowset">[dbo].[REFERENTIEL_BANQUES_STG]</property>
+                <property
+                  dataType="System.String"
+                  description="Spécifie la variable contenant le nom de l'objet de base de données utilisé pour ouvrir un ensemble de lignes."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="Commande SQL à exécuter."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT CODE_BQ, LIBELLE
+FROM     REFERENTIEL_BANQUES_STG</property>
+                <property
+                  dataType="System.String"
+                  description="Variable contenant la commande SQL à exécuter."
+                  name="SqlCommandVariable"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie la page de codes de la colonne à utiliser lorsque les informations de page de codes ne sont pas disponibles à partir de la source de données."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Force l'utilisation de la valeur de propriété DefaultCodePage lors de la description des données caractères."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Spécifie le mode utilisé pour accéder à la base de données."
+                  name="AccessMode"
+                  typeConverter="AccessMode">2</property>
+                <property
+                  dataType="System.String"
+                  description="Mappages entre les paramètres de la commande SQL et les variables."
+                  name="ParameterMapping"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+                  connectionManagerRefId="Package.ConnectionManagers[DESKTOP-2VJPRV6\SQLBQNQUE.STG]"
+                  description="Connexion OLE DB en cours d'exécution utilisée pour accéder à la base de données."
+                  name="OleDbConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB]"
+                  name="Sortie de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].ExternalColumns[CODE_BQ]"
+                      length="50"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[CODE_BQ]"
+                      name="CODE_BQ"
+                      truncationRowDisposition="FailComponent" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[LIBELLE]"
+                      codePage="1252"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].ExternalColumns[LIBELLE]"
+                      length="50"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].Columns[LIBELLE]"
+                      name="LIBELLE"
+                      truncationRowDisposition="FailComponent" />
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].ExternalColumns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="CODE_BQ" />
+                    <externalMetadataColumn
+                      refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB].ExternalColumns[LIBELLE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      name="LIBELLE" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie d'erreur de source OLE DB]"
+                  isErrorOut="true"
+                  name="Sortie d'erreur de source OLE DB">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie d'erreur de source OLE DB].Columns[CODE_BQ]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie d'erreur de source OLE DB].Columns[CODE_BQ]"
+                      name="CODE_BQ" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie d'erreur de source OLE DB].Columns[LIBELLE]"
+                      codePage="1252"
+                      dataType="str"
+                      length="50"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie d'erreur de source OLE DB].Columns[LIBELLE]"
+                      name="LIBELLE" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie d'erreur de source OLE DB].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Dim_PKG.Paths[LibelleChange]"
+              endId="Package\Dim_PKG\Multidiffusion.Inputs[Multidiffusion entrée 1]"
+              name="LibelleChange"
+              startId="Package\Dim_PKG\Fractionnement conditionnel.Outputs[LibelleChange]" />
+            <path
+              refId="Package\Dim_PKG.Paths[Multidiffusion sortie 1]"
+              endId="Package\Dim_PKG\Commande OLE DB.Inputs[Entrée de commande OLE DB]"
+              name="Multidiffusion sortie 1"
+              startId="Package\Dim_PKG\Multidiffusion.Outputs[Multidiffusion sortie 1]" />
+            <path
+              refId="Package\Dim_PKG.Paths[Nombre de lignes sortie 1]"
+              endId="Package\Dim_PKG\DIM_BANQUE.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\Dim_PKG\Nombre de lignes 1.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\Dim_PKG.Paths[Nombre de lignes sortie 11]"
+              endId="Package\Dim_PKG\Destination OLE DB.Inputs[Entrée de destination OLE DB]"
+              name="Nombre de lignes sortie 1"
+              startId="Package\Dim_PKG\Nombre de lignes.Outputs[Nombre de lignes sortie 1]" />
+            <path
+              refId="Package\Dim_PKG.Paths[Sortie de colonne dérivée]"
+              endId="Package\Dim_PKG\Nombre de lignes 1.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de colonne dérivée"
+              startId="Package\Dim_PKG\Colonne dérivée.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\Dim_PKG.Paths[Sortie de colonne dérivée1]"
+              endId="Package\Dim_PKG\Nombre de lignes.Inputs[Nombre de lignes entrée 1]"
+              name="Sortie de colonne dérivée"
+              startId="Package\Dim_PKG\Colonne dérivée 1.Outputs[Sortie de colonne dérivée]" />
+            <path
+              refId="Package\Dim_PKG.Paths[Sortie de multidiffusion 1]"
+              endId="Package\Dim_PKG\Colonne dérivée 1.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de multidiffusion 1"
+              startId="Package\Dim_PKG\Multidiffusion.Outputs[Sortie de multidiffusion 1]" />
+            <path
+              refId="Package\Dim_PKG.Paths[Sortie de recherche avec correspondance]"
+              endId="Package\Dim_PKG\Fractionnement conditionnel.Inputs[Entrée de fractionnement conditionnel]"
+              name="Sortie de recherche avec correspondance"
+              startId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche avec correspondance]" />
+            <path
+              refId="Package\Dim_PKG.Paths[Sortie de recherche sans correspondance]"
+              endId="Package\Dim_PKG\Colonne dérivée.Inputs[Entrée de colonne dérivée]"
+              name="Sortie de recherche sans correspondance"
+              startId="Package\Dim_PKG\Recherche.Outputs[Sortie de recherche sans correspondance]" />
+            <path
+              refId="Package\Dim_PKG.Paths[Sortie de source OLE DB]"
+              endId="Package\Dim_PKG\Recherche.Inputs[Entrée de recherche]"
+              name="Sortie de source OLE DB"
+              startId="Package\Dim_PKG\REFERENTIEL_BANQUES_STG.Outputs[Sortie de source OLE DB]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Debut"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{98884219-2994-43ce-8603-5441dc0071f6}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Debut"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1733A533-E2B5-4F16-A061-502966752A99}"
+          SQLTask:SqlStatementSource="INSERT INTO ETL_LOG (NOM_PACKAGE, DATE_DEBUT_EXECUTION, ETAT)&#xA;OUTPUT INSERTED.ID_LOG&#xA;VALUES (?, GETDATE(), 'EN COURS')"
+          SQLTask:ResultType="ResultSetType_SingleRow" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ResultBinding
+            SQLTask:ResultName="0"
+            SQLTask:DtsVariableName="User::IdLog" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::NomPackage"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="129"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Fin_Echec"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{484dca0a-85f9-4029-b127-9222d7dca95e}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Fin_Echec"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1733A533-E2B5-4F16-A061-502966752A99}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;UPDATE ETL_LOG&#xA;SET DATE_FIN = GETDATE(),&#xA;    ETAT = 'ECHEC',&#xA;    MESSAGE_ERREUR = ?&#xA;WHERE ID_LOG = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::IdLog"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::MessageErreur"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="130"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Log_Fin_Succes"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tâche d'exécution de requêtes SQL"
+      DTS:DTSID="{b75e2759-6772-4a04-9c91-fc9e21abea10}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Log_Fin_Succes"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{1733A533-E2B5-4F16-A061-502966752A99}"
+          SQLTask:SqlStatementSource="SET NOCOUNT ON;&#xA;UPDATE ETL_LOG&#xA;SET DATE_FIN = GETDATE(),&#xA;    NB_LIGNES_CSV = ?,&#xA;    NB_LIGNES_INSEREES = ?,&#xA;    ETAT = 'SUCCES'&#xA;WHERE ID_LOG = ?" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask">
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="0"
+            SQLTask:DtsVariableName="User::NbLignesCSV"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="1"
+            SQLTask:DtsVariableName="User::NbLignesInserees"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+          <SQLTask:ParameterBinding
+            SQLTask:ParameterName="2"
+            SQLTask:DtsVariableName="User::IdLog"
+            SQLTask:ParameterDirection="Input"
+            SQLTask:DataType="3"
+            SQLTask:ParameterSize="-1" />
+        </SQLTask:SqlTaskData>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Tâche d'expression"
+      DTS:CreationName="Microsoft.ExpressionTask"
+      DTS:Description="Tâche d'expression"
+      DTS:DTSID="{EA275554-1850-4978-AB0B-39C8D3E6C1FF}"
+      DTS:ExecutableType="Microsoft.ExpressionTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Tâche d'expression"
+      DTS:TaskContact="Expression Task;Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExpressionTask
+          Expression="@[User::NbLignesInserees] = @[User::NbInserts] + @[User::NbNouvellesVersions]" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte]"
+      DTS:CreationName=""
+      DTS:DTSID="{D58A0DB1-B590-4E7B-90A6-ABA75B8BA4D3}"
+      DTS:From="Package\Log_Debut"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte"
+      DTS:To="Package\Dim_PKG" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{0D470C72-0E39-4DDB-945B-84D50625683D}"
+      DTS:From="Package\Dim_PKG"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 1"
+      DTS:To="Package\Tâche d'expression" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 2]"
+      DTS:CreationName=""
+      DTS:DTSID="{2D61DB22-1630-4ED4-A49F-37E0DA2DBBFF}"
+      DTS:From="Package\Tâche d'expression"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 2"
+      DTS:To="Package\Archive_REFERENTIEL_BQ" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 3]"
+      DTS:CreationName=""
+      DTS:DTSID="{A6DB3139-FAA3-45D5-8C7C-2E69C873E940}"
+      DTS:From="Package\Dim_PKG"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 3"
+      DTS:To="Package\Log_Fin_Echec"
+      DTS:Value="1" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Contrainte 4]"
+      DTS:CreationName=""
+      DTS:DTSID="{58FC412C-9419-45F6-8CAF-6CA67B7D821C}"
+      DTS:From="Package\Archive_REFERENTIEL_BQ"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Contrainte 4"
+      DTS:To="Package\Log_Fin_Succes" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{FA40F011-2E82-4B97-BAD6-8107C496B8AA}"
+      DTS:EventID="4259906"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="Propriété de propagation de l'événement"
+          DTS:DTSID="{68FE6244-6D2F-4F9F-BFF6-5D665C952AAB}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\Tâche d'expression"
+          DTS:CreationName="Microsoft.ExpressionTask"
+          DTS:Description="Tâche d'expression"
+          DTS:DTSID="{0f88d00c-aace-42f7-95ef-1a66875a0089}"
+          DTS:ExecutableType="Microsoft.ExpressionTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="Tâche d'expression"
+          DTS:TaskContact="Expression Task;Microsoft Corporation; SQL Server 2019; © 2019 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExpressionTask
+              Expression="@[User::MessageErreur]= @[System::ErrorDescription]" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--Cette section CDATA contient des informations sur la disposition du package. Elle comprend des informations telles que les coordonnées (x,y), la largeur et la hauteur.-->
+<!--Si vous modifiez manuellement cette section et commettez une erreur, vous pouvez la supprimer. -->
+<!--Le package pourra toujours se charger normalement, mais les informations de disposition précédente seront perdues et le concepteur réorganisera automatiquement les éléments sur l'aire de conception.-->
+<Objects
+  Version="8">
+  <!--Chaque nœud ci-dessous contiendra des propriétés qui n'affectent pas le comportement d'exécution.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="122.4,41.6"
+          Id="Package\Dim_PKG"
+          TopLeft="256.428575795524,122.352942892424" />
+        <NodeLayout
+          Size="129.6,41.6"
+          Id="Package\Log_Debut"
+          TopLeft="129.285716487437,46.541175698409" />
+        <NodeLayout
+          Size="244.8,41.6"
+          Id="Package\Log_Fin_Echec"
+          TopLeft="347.142863054665,232.258823936951" />
+        <NodeLayout
+          Size="152.8,41.6"
+          Id="Package\Log_Fin_Succes"
+          TopLeft="115.714287684888,399.070592407206" />
+        <NodeLayout
+          Size="168,41.6"
+          Id="Package\Tâche d'expression"
+          TopLeft="77.1428584565921,230.941179709451" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte]"
+          TopLeft="194.085716487437,88.1411756984091">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="123.542859308087,34.2117671940154"
+              Start="0,0"
+              End="123.542859308087,26.7117671940154">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,13.1058835970077" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,13.1058835970077"
+                    Point2="0,17.1058835970077"
+                    Point3="4,17.1058835970077" />
+                  <mssgle:LineSegment
+                    End="119.542859308087,17.1058835970077" />
+                  <mssgle:CubicBezierSegment
+                    Point1="119.542859308087,17.1058835970077"
+                    Point2="123.542859308087,17.1058835970077"
+                    Point3="123.542859308087,21.1058835970077" />
+                  <mssgle:LineSegment
+                    End="123.542859308087,26.7117671940154" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 1]"
+          TopLeft="298.561909128857,163.952942892424">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-137.419050672265,66.9882368170271"
+              Start="0,0"
+              End="-137.419050672265,59.4882368170271">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,23.3139133344265" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,23.3139133344265"
+                    Point2="0,27.3139133344265"
+                    Point3="-4,27.3139133344265" />
+                  <mssgle:LineSegment
+                    End="-133.419050672265,27.3139133344265" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-133.419050672265,27.3139133344265"
+                    Point2="-137.419050672265,27.3139133344265"
+                    Point3="-137.419050672265,31.3139133344265" />
+                  <mssgle:LineSegment
+                    End="-137.419050672265,59.4882368170271" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 3]"
+          TopLeft="317.628575795524,163.952942892424">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="151.914287259141,68.3058810445264"
+              Start="0,0"
+              End="151.914287259141,60.8058810445264">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,30.1529405222632" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,30.1529405222632"
+                    Point2="0,34.1529405222632"
+                    Point3="4,34.1529405222632" />
+                  <mssgle:LineSegment
+                    End="147.914287259141,34.1529405222632" />
+                  <mssgle:CubicBezierSegment
+                    Point1="147.914287259141,34.1529405222632"
+                    Point2="151.914287259141,34.1529405222632"
+                    Point3="151.914287259141,38.1529405222632" />
+                  <mssgle:LineSegment
+                    End="151.914287259141,60.8058810445264" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="62.5741162858204,39.1529405222632,26.7660546875,12.1318359375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="204,41.6"
+          Id="Package\Archive_REFERENTIEL_BQ"
+          TopLeft="43.5714293134457,308.941180803372" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 2]"
+          TopLeft="161.142858456592,272.541179709451">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-15.5714291431464,36.4000010939205"
+              Start="0,0"
+              End="-15.5714291431464,28.9000010939205">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.2000005469603" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.2000005469603"
+                    Point2="0,18.2000005469603"
+                    Point3="-4,18.2000005469603" />
+                  <mssgle:LineSegment
+                    End="-11.5714291431464,18.2000005469603" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-11.5714291431464,18.2000005469603"
+                    Point2="-15.5714291431464,18.2000005469603"
+                    Point3="-15.5714291431464,22.2000005469603" />
+                  <mssgle:LineSegment
+                    End="-15.5714291431464,28.9000010939205" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Contrainte 4]"
+          TopLeft="145.571429313446,350.541180803372">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="46.5428583714427,48.5294116038346"
+              Start="0,0"
+              End="46.5428583714427,41.0294116038346">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,20.2647058019173" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,20.2647058019173"
+                    Point2="0,24.2647058019173"
+                    Point3="4,24.2647058019173" />
+                  <mssgle:LineSegment
+                    End="42.5428583714427,24.2647058019173" />
+                  <mssgle:CubicBezierSegment
+                    Point1="42.5428583714427,24.2647058019173"
+                    Point2="46.5428583714427,24.2647058019173"
+                    Point3="46.5428583714427,28.2647058019173" />
+                  <mssgle:LineSegment
+                    End="46.5428583714427,41.0294116038346" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <DtsEventHandler
+    design-time-name="Package.EventHandlers[OnError]">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="168,41.6"
+          Id="Package.EventHandlers[OnError]\Tâche d'expression"
+          TopLeft="60,60" />
+      </GraphLayout>
+    </LayoutInfo>
+  </DtsEventHandler>
+  <TaskHost
+    design-time-name="Package\Dim_PKG">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
+        <NodeLayout
+          Size="220.8,41.6"
+          Id="Package\Dim_PKG\REFERENTIEL_BANQUES_STG"
+          TopLeft="175.306125434425,9.1764707169318" />
+        <NodeLayout
+          Size="160.8,41.6"
+          Id="Package\Dim_PKG\Nombre de lignes"
+          TopLeft="526.530621211661,358.545801148737" />
+        <NodeLayout
+          Size="212,41.6"
+          Id="Package\Dim_PKG\Fractionnement conditionnel"
+          TopLeft="358.877557132056,153.376472357813" />
+        <NodeLayout
+          Size="163.2,41.6"
+          Id="Package\Dim_PKG\Colonne dérivée 1"
+          TopLeft="561.913274875448,294.794121781435" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Dim_PKG\Commande OLE DB"
+          TopLeft="329.234699484385,302.441180712212" />
+        <NodeLayout
+          Size="140.8,41.6"
+          Id="Package\Dim_PKG\Multidiffusion"
+          TopLeft="404.591843624852,224.63235609156" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Dim_PKG\Destination OLE DB"
+          TopLeft="555.484703337399,420.811349665377" />
+        <NodeLayout
+          Size="127.2,41.6"
+          Id="Package\Dim_PKG\Recherche"
+          TopLeft="237.448983635569,76.4705893077652" />
+        <NodeLayout
+          Size="154.4,41.6"
+          Id="Package\Dim_PKG\Colonne dérivée"
+          TopLeft="79.5918380901349,174.352943621704" />
+        <NodeLayout
+          Size="144,41.6"
+          Id="Package\Dim_PKG\DIM_BANQUE"
+          TopLeft="148.571431101585,321.394962490637" />
+        <NodeLayout
+          Size="170.4,41.6"
+          Id="Package\Dim_PKG\Nombre de lignes 1"
+          TopLeft="42.8571435869956,238.260507543194" />
+        <EdgeLayout
+          Id="Package\Dim_PKG.Paths[Sortie de source OLE DB]"
+          TopLeft="285.706125434425,50.7764707169318">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="15.3428582011439,25.6941185908334"
+              Start="0,0"
+              End="15.3428582011439,18.1941185908334">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,8.84705929541672" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,8.84705929541672"
+                    Point2="0,12.8470592954167"
+                    Point3="4,12.8470592954167" />
+                  <mssgle:LineSegment
+                    End="11.3428582011439,12.8470592954167" />
+                  <mssgle:CubicBezierSegment
+                    Point1="11.3428582011439,12.8470592954167"
+                    Point2="15.3428582011439,12.8470592954167"
+                    Point3="15.3428582011439,16.8470592954167" />
+                  <mssgle:LineSegment
+                    End="15.3428582011439,18.1941185908334" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_PKG.Paths[Sortie de recherche sans correspondance]"
+          TopLeft="281.182316968902,118.070589307765">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-124.390478878767,56.2823543139392"
+              Start="0,0"
+              End="-124.390478878767,48.7823543139392">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,18.9324375341268" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,18.9324375341268"
+                    Point2="0,22.9324375341268"
+                    Point3="-4,22.9324375341268" />
+                  <mssgle:LineSegment
+                    End="-120.390478878767,22.9324375341268" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-120.390478878767,22.9324375341268"
+                    Point2="-124.390478878767,22.9324375341268"
+                    Point3="-124.390478878767,26.9324375341268" />
+                  <mssgle:LineSegment
+                    End="-124.390478878767,48.7823543139392" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-153.697251158134,27.9324375341268,183.0040234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_PKG.Paths[Sortie de recherche avec correspondance]"
+          TopLeft="320.915650302236,118.070589307765">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="143.961906829821,35.3058830500474"
+              Start="0,0"
+              End="143.961906829821,27.8058830500474">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.3855026589013" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.3855026589013"
+                    Point2="0,14.3855026589013"
+                    Point3="4,14.3855026589013" />
+                  <mssgle:LineSegment
+                    End="139.961906829821,14.3855026589013" />
+                  <mssgle:CubicBezierSegment
+                    Point1="139.961906829821,14.3855026589013"
+                    Point2="143.961906829821,14.3855026589013"
+                    Point3="143.961906829821,18.3855026589013" />
+                  <mssgle:LineSegment
+                    End="143.961906829821,27.8058830500474" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-19.6960583038395,19.3855026589013,183.3540234375,11.609375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_PKG.Paths[Sortie de multidiffusion 1]"
+          TopLeft="497.125176958185,266.23235609156">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="146.388097917263,28.5617656898746"
+              Start="0,0"
+              End="146.388097917263,21.0617656898746">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,7.61725750531977" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,7.61725750531977"
+                    Point2="0,11.6172575053198"
+                    Point3="4,11.6172575053198" />
+                  <mssgle:LineSegment
+                    End="142.388097917263,11.6172575053198" />
+                  <mssgle:CubicBezierSegment
+                    Point1="142.388097917263,11.6172575053198"
+                    Point2="146.388097917263,11.6172575053198"
+                    Point3="146.388097917263,15.6172575053198" />
+                  <mssgle:LineSegment
+                    End="146.388097917263,21.0617656898746" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_PKG.Paths[Sortie de colonne dérivée1]"
+          TopLeft="561.913274875448,315.594121781435">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="45.0173463362127,42.9516793673017"
+              Start="0,0"
+              End="45.0173463362127,35.4516793673017">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="41.0173463362127,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="41.0173463362127,0"
+                    Point2="45.0173463362127,0"
+                    Point3="45.0173463362127,4" />
+                  <mssgle:LineSegment
+                    End="45.0173463362127,35.4516793673017" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_PKG.Paths[Sortie de colonne dérivée]"
+          TopLeft="79.5918380901349,195.152943621704">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="48.4653054968607,43.1075639214903"
+              Start="0,0"
+              End="48.4653054968607,35.6075639214903">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="44.4653054968607,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="44.4653054968607,0"
+                    Point2="48.4653054968607,0"
+                    Point3="48.4653054968607,4" />
+                  <mssgle:LineSegment
+                    End="48.4653054968607,35.6075639214903" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_PKG.Paths[Nombre de lignes sortie 11]"
+          TopLeft="687.330621211661,379.345801148737">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-46.6459178742617,41.4655485166397"
+              Start="0,0"
+              End="-46.6459178742617,33.9655485166397">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="-42.6459178742617,0" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-42.6459178742617,0"
+                    Point2="-46.6459178742617,0"
+                    Point3="-46.6459178742617,4" />
+                  <mssgle:LineSegment
+                    End="-46.6459178742617,33.9655485166397" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_PKG.Paths[Nombre de lignes sortie 1]"
+          TopLeft="128.057143586996,279.860507543194">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="92.5142875145895,41.5344549474427"
+              Start="0,0"
+              End="92.5142875145895,34.0344549474427">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,16.7672274737214" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,16.7672274737214"
+                    Point2="0,20.7672274737214"
+                    Point3="4,20.7672274737214" />
+                  <mssgle:LineSegment
+                    End="88.5142875145895,20.7672274737214" />
+                  <mssgle:CubicBezierSegment
+                    Point1="88.5142875145895,20.7672274737214"
+                    Point2="92.5142875145895,20.7672274737214"
+                    Point3="92.5142875145895,24.7672274737214" />
+                  <mssgle:LineSegment
+                    End="92.5142875145895,34.0344549474427" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_PKG.Paths[Multidiffusion sortie 1]"
+          TopLeft="474.991843624852,266.23235609156">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-60.5571441404673,36.2088246206511"
+              Start="0,0"
+              End="-60.5571441404673,28.7088246206511">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,14.1044123103256" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,14.1044123103256"
+                    Point2="0,18.1044123103256"
+                    Point3="-4,18.1044123103256" />
+                  <mssgle:LineSegment
+                    End="-56.5571441404673,18.1044123103256" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-56.5571441404673,18.1044123103256"
+                    Point2="-60.5571441404673,18.1044123103256"
+                    Point3="-60.5571441404673,22.1044123103256" />
+                  <mssgle:LineSegment
+                    End="-60.5571441404673,28.7088246206511" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Dim_PKG.Paths[LibelleChange]"
+          TopLeft="464.877557132056,194.976472357813">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="10.1142864927954,29.6558837337478"
+              Start="0,0"
+              End="10.1142864927954,22.1558837337478">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,10.8279418668739" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,10.8279418668739"
+                    Point2="0,14.8279418668739"
+                    Point3="4,14.8279418668739" />
+                  <mssgle:LineSegment
+                    End="6.11428649279543,14.8279418668739" />
+                  <mssgle:CubicBezierSegment
+                    Point1="6.11428649279543,14.8279418668739"
+                    Point2="10.1142864927954,14.8279418668739"
+                    Point3="10.1142864927954,18.8279418668739" />
+                  <mssgle:LineSegment
+                    End="10.1142864927954,22.1558837337478" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-25.9992044098523,19.8279418668739,62.1126953125,11.6630859375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_PKG\REFERENTIEL_BANQUES_STG">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_PKG\Destination OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_PKG\Recherche">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Dim_PKG\DIM_BANQUE">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
